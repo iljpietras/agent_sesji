@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asystent sesji codelab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, a hands-on lab students follow at their own pace
+   IDEA a Google codelab: numbered steps on the side, one step at a time, copy-paste code
+   PICTURE the finished agent's chat (step 1) and the agent loop (step 2)
+   COLOUR white ground, Google blue header and active step, green tips, amber warnings
+   TYPE Roboto + Roboto Mono
+   LAYOUT blue title band; step list left, step content right; on a phone the steps become a scrolling row */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1c1f);--ink:light-dark(#202124,#e8eaed);--mute:light-dark(#5f6368,#9aa0a6);--line:light-dark(#dadce0,#3c4043);--side:light-dark(#f8f9fa,#232428);--blue:light-dark(#1a73e8,#8ab4f8);--blued:light-dark(#174ea6,#aecbfa);--band:#1a73e8;--codebg:light-dark(#f1f3f4,#28292d);--tip:light-dark(#e6f4ea,#1c3326);--tipb:light-dark(#137333,#81c995);--warn:light-dark(#fef7e0,#3a3220);--warnb:light-dark(#b06000,#fdd663);--sel:light-dark(#e8f0fe,#2a3550)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+code,kbd,pre{font-family:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace}
+p code,li code,td code,span code{font-size:.88em;background:var(--codebg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+kbd{font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;background:var(--side)}
+header{background:var(--band);color:#fff;padding:22px max(4vw,16px) 20px}
+header .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between}
+header h1{margin:0;font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:500;text-wrap:balance;max-width:24ch}
+header p{margin:6px 0 0;color:#e8f0fe;font-size:15px}
+header .meta{font-size:15px;color:#e8f0fe;text-align:right}
+header .meta b{display:block;font-size:28px;color:#fff;font-weight:500;line-height:1.1}
+.bar{height:4px;background:color-mix(in srgb,var(--band) 25%,var(--bg))}
+.bar i{display:block;height:100%;width:0;background:light-dark(#fbbc04,#fdd663);transition:width .3s}
+.wrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:0}
+nav{background:var(--side);border-right:1px solid var(--line);padding:16px 10px}
+nav .list{position:sticky;top:12px;display:flex;flex-direction:column;gap:2px}
+nav a{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3;min-height:44px}
+nav a:hover{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+nav .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:500;border:1.5px solid var(--mute);color:var(--mute)}
+nav .m{font-size:13px;color:var(--mute);white-space:nowrap}
+nav a.done .n{background:var(--mute);color:var(--side);border-color:var(--mute)}
+nav a.on{background:var(--sel);font-weight:500}
+nav a.on .n{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+main{padding:28px max(4vw,16px) 40px}
+.step{max-width:780px}
+.stepno{margin:0;color:var(--mute);font-size:14px}
+h2{font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:500;margin:4px 0 18px;text-wrap:balance}
+h3{font-size:20px;font-weight:500;margin:28px 0 8px}
+.lead{font-size:17px}
+ul,ol{padding-left:22px}
+li{margin:4px 0}
+.code{margin:12px 0 16px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--codebg)}
+.code-h{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.copy{font:500 14px Roboto,sans-serif;color:var(--blue);background:transparent;border:1px solid transparent;border-radius:6px;padding:8px 12px;min-height:36px;cursor:pointer}
+.copy:hover{background:color-mix(in srgb,var(--blue) 10%,transparent)}
+.copy.ok{color:var(--tipb)}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.55;tab-size:4}
+.note{display:grid;gap:4px;margin:18px 0;padding:12px 16px;border-radius:8px;background:var(--tip);border-left:4px solid var(--tipb)}
+.note>strong{color:var(--tipb);font-weight:500}
+.note.warn{background:var(--warn);border-left-color:var(--warnb)}
+.note.warn>strong{color:var(--warnb)}
+.note .code{background:var(--bg)}
+table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:14px}
+td:first-child{white-space:nowrap;font-weight:500}
+.scroll{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:8px;padding:4px 16px;margin:20px 0}
+summary{cursor:pointer;font-weight:500;padding:8px 0;color:var(--blue)}
+.prompts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.prompts span{border:1px solid var(--line);background:var(--side);border-radius:18px;padding:6px 14px;font-size:15px}
+.prompts span::before{content:"› ";color:var(--blue);font-weight:700}
+.chat{border:1px solid var(--line);border-radius:14px;padding:18px;margin:20px 0 8px;background:var(--side);display:flex;flex-direction:column;gap:10px}
+.msg{padding:12px 16px;border-radius:16px;max-width:88%;font-size:15px}
+.msg p{margin:0 0 6px}.msg ul{margin:0;padding-left:20px}
+.msg.user{align-self:flex-end;background:var(--blue);color:var(--bg);border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.calls{display:flex;flex-wrap:wrap;gap:6px}
+.call{font:13px "Roboto Mono",monospace;color:var(--tipb);background:var(--tip);border-radius:6px;padding:3px 8px}
+.sample{margin:0;font-size:13px;color:var(--mute)}
+.flow{display:flex;align-items:center;gap:10px;margin:20px 0;flex-wrap:wrap}
+.node{flex:1 1 120px;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);display:flex;flex-direction:column;gap:2px;min-height:96px;justify-content:center}
+.node small{color:var(--mute);font-size:13px}
+.node b{font-weight:500;font-size:15px;line-height:1.35}
+.node span{font-size:13px;color:var(--mute)}
+.node.main{border-color:var(--blue);background:var(--sel);flex-grow:1.4}
+.arrow{color:var(--blue);font-size:22px;flex:none}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:16px 0;counter-reset:p}
+.pipe.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pipe.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pipe div{position:relative;padding:12px 18px 12px 14px;background:var(--sel);border-top:3px solid var(--blue);display:flex;flex-direction:column;gap:2px}
+.pipe div+div{border-left:2px solid var(--bg)}
+.pipe b{font-weight:500}
+.pipe span{font-size:14px;color:var(--mute)}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cards li{margin:0;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--side)}
+.thanks{font-size:18px;font-weight:500;margin-top:28px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);max-width:780px}
+.pager button{font:500 15px Roboto,sans-serif;border-radius:8px;padding:10px 22px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--blue)}
+.pager button.next{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.pager button[disabled]{visibility:hidden}
+@media(max-width:900px){
+.wrap{grid-template-columns:minmax(0,1fr)}
+nav{border-right:0;border-bottom:1px solid var(--line);padding:8px max(4vw,12px);position:sticky;top:0;z-index:2}
+nav .list{position:static;flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity;gap:6px}
+nav a{flex:none;grid-template-columns:26px auto;scroll-snap-align:start;padding:6px 12px}
+nav .m{display:none}
+}
+@media(max-width:600px){
+header .meta{text-align:left}
+.pipe,.pipe.two,.pipe.three{grid-template-columns:minmax(0,1fr)}
+.pipe div+div{border-left:0;border-top:3px solid var(--blue);margin-top:2px}
+.cards{grid-template-columns:minmax(0,1fr)}
+.arrow{transform:rotate(90deg);width:100%;text-align:center;font-size:18px;line-height:1}
+.flow{flex-direction:column;align-items:stretch;gap:4px}
+.node{min-height:0;flex:none}
+.msg{max-width:100%}
+table{font-size:14px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:block;border:0;padding:2px 0;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div><h1>Zbuduj agenta AI, który ułoży Ci plan na sesję</h1>
+  <p>Warsztat GDG · Google ADK + Gemini + Cloud Run · prowadząca: Ilona Pietras, Google Developer Expert (Cloud &amp; AI)</p></div>
+  <div class="meta"><b>90 min</b>9 kroków</div>
+</div></header>
+<div class="bar"><i id="prog"></i></div>
+<div class="wrap">
+  <nav aria-label="Kroki codelabu"><div class="list" id="nav"><a href="#krok-1" data-i="0"><span class="n">1</span><span class="t">Wprowadzenie</span><span class="m">5 min</span></a><a href="#krok-2" data-i="1"><span class="n">2</span><span class="t">Jak działa agent</span><span class="m">5 min</span></a><a href="#krok-3" data-i="2"><span class="n">3</span><span class="t">Przygotowanie środowiska</span><span class="m">10 min</span></a><a href="#krok-4" data-i="3"><span class="n">4</span><span class="t">Twój pierwszy agent</span><span class="m">10 min</span></a><a href="#krok-5" data-i="4"><span class="n">5</span><span class="t">Narzędzia i materiały z Cloud Storage</span><span class="m">25 min</span></a><a href="#krok-6" data-i="5"><span class="n">6</span><span class="t">Deploy na Cloud Run</span><span class="m">15 min</span></a><a href="#krok-7" data-i="6"><span class="n">7</span><span class="t">Bonus: zespół agentów</span><span class="m">10 min</span></a><a href="#krok-8" data-i="7"><span class="n">8</span><span class="t">Challenge</span><span class="m">5 min</span></a><a href="#krok-9" data-i="8"><span class="n">9</span><span class="t">Sprzątanie i co dalej</span><span class="m">5 min</span></a></div></nav>
+  <main>
+    <section class="step" id="krok-1" data-i="0" hidden><p class="stepno">Krok 1 z 9 · 5 min</p><h2>Wprowadzenie</h2>
+<p class="lead">W tym codelabie zbudujesz własnego agenta AI: <b>asystenta sesji</b>. Agent sprawdza Twoje egzaminy, liczy, ile zostało czasu, i układa plan nauki. Czyta też notatki z <b>Cloud Storage</b> i robi z nich podsumowania oraz testy. Na koniec wdrożysz go w Google Cloud i dostaniesz link do działającej aplikacji, który możesz wysłać znajomym.</p>
+<div class="chat" aria-label="Przykład działania gotowego agenta">
+  <div class="msg user">Ułóż mi plan nauki do sesji, mam 3 godziny dziennie.</div>
+  <div class="calls"><span class="call">wywołanie narzędzia: get_today()</span><span class="call">wywołanie narzędzia: get_exam_schedule()</span></div>
+  <div class="msg bot">
+    <p>Do pierwszego egzaminu zostało 7 tygodni. Najwięcej czasu dałem analizie i algorytmom, bo są najtrudniejsze.</p>
+    <ul><li><b>Tydzień 1–2:</b> analiza, całki i szeregi (2 h dziennie) + bazy danych, SQL (1 h)</li>
+    <li><b>Tydzień 3–4:</b> algorytmy, grafy i programowanie dynamiczne (2 h) + sieci (1 h)</li>
+    <li><b>27.01:</b> analiza, powtórka i próbny egzamin (3 h)</li></ul>
+  </div>
+  <p class="sample">Przykładowa odpowiedź. Twój agent może odpowiedzieć trochę inaczej.</p>
+</div>
+<h3>Czego się nauczysz</h3>
+<ul>
+<li>jak działa agent AI i czym różni się od zwykłego chatbota,</li>
+<li>jak zbudować agenta w <b>Google ADK</b> (Agent Development Kit) z modelem Gemini,</li>
+<li>jak dać agentowi narzędzia, czyli zwykłe funkcje w Pythonie,</li>
+<li>jak podłączyć agenta do plików w <b>Cloud Storage</b>,</li>
+<li>jak zbudować zespół agentów z koordynatorem (bonus),</li>
+<li>jak podejrzeć, co agent robi krok po kroku,</li>
+<li>jak wdrożyć agenta na <b>Cloud Run</b> jedną komendą.</li>
+</ul>
+<h3>Czego potrzebujesz</h3>
+<ul>
+<li>laptopa z przeglądarką (najlepiej Chrome),</li>
+<li>konta Google i projektu Google Cloud z kredytami (dostajesz je na warsztacie),</li>
+<li>podstaw Pythona: funkcje, słowniki, listy.</li>
+</ul>
+<div class="note tip"><strong>Wskazówka</strong><div>Niczego nie instalujesz na swoim komputerze. Cała praca odbywa się w <b>Cloud Shell</b>, czyli terminalu w przeglądarce, który Google Cloud daje za darmo.</div></div>
+</section><section class="step" id="krok-2" data-i="1" hidden><p class="stepno">Krok 2 z 9 · 5 min</p><h2>Jak działa agent</h2>
+<p>Sam model językowy tylko generuje tekst. Nie zna dzisiejszej daty, nie widzi Twojego planu zajęć i nie może niczego sprawdzić. <b>Agent</b> to model, który dostaje instrukcję i <b>narzędzia</b>, a do tego działa w pętli:</p>
+<div class="flow" aria-label="Pętla działania agenta">
+  <div class="node"><small>Ty</small><b>„Ułóż mi plan”</b></div>
+  <div class="arrow">→</div>
+  <div class="node main"><small>Agent</small><b>Gemini + instrukcja</b><span>decyduje, co zrobić dalej</span></div>
+  <div class="arrow both">⇄</div>
+  <div class="node"><small>Narzędzia</small><b>get_today()<br>get_exam_schedule()<br>read_material()</b><span>kalendarz, notatki w Cloud Storage</span></div>
+  <div class="arrow">→</div>
+  <div class="node"><small>Wynik</small><b>Plan nauki, podsumowanie albo test</b></div>
+</div>
+<ol>
+<li>Model czyta Twoją prośbę i decyduje, czy potrzebuje informacji z zewnątrz.</li>
+<li>Jeśli tak, prosi o wywołanie narzędzia, np. <code>get_exam_schedule()</code>.</li>
+<li>ADK wywołuje Twoją funkcję w Pythonie i oddaje wynik modelowi.</li>
+<li>Pętla się powtarza, aż model ma wszystko, czego potrzebuje do odpowiedzi.</li>
+</ol>
+<h3>Słowniczek</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Pojęcie</th><th>Co to jest</th></tr></thead>
+<tbody>
+<tr><td>Model (Gemini)</td><td>„Mózg” agenta: rozumie prośbę i planuje kolejne kroki.</td></tr>
+<tr><td>Instrukcja</td><td>Rola i zasady działania agenta, opisane zwykłym tekstem.</td></tr>
+<tr><td>Narzędzie</td><td>Funkcja w Pythonie, którą agent może sam wywołać.</td></tr>
+<tr><td>ADK</td><td>Open source’owy framework Google do budowania agentów. Daje gotowy interfejs do testów (<code>adk web</code>) i deploy jedną komendą.</td></tr>
+<tr><td>Vertex AI</td><td>Usługa Google Cloud, przez którą Twój projekt korzysta z modeli Gemini.</td></tr>
+<tr><td>Cloud Storage</td><td>Magazyn plików w Google Cloud. Pliki leżą w <i>bucketach</i>. Tu trzymamy notatki do nauki.</td></tr>
+<tr><td>Cloud Run</td><td>Usługa, która uruchamia kontener w chmurze i daje mu publiczny adres URL.</td></tr>
+</tbody></table></div>
+</section><section class="step" id="krok-3" data-i="2" hidden><p class="stepno">Krok 3 z 9 · 10 min</p><h2>Przygotowanie środowiska</h2>
+<h3>Otwórz Cloud Shell</h3>
+<ol>
+<li>Wejdź na <a href="https://console.cloud.google.com">console.cloud.google.com</a> i u góry wybierz projekt z kredytami.</li>
+<li>W prawym górnym rogu kliknij ikonę terminala <b>Activate Cloud Shell</b>. Na dole otworzy się terminal.</li>
+</ol>
+<h3>Ustaw projekt</h3>
+<p>Wpisz ID swojego projektu (znajdziesz je na stronie głównej konsoli, w karcie <i>Project info</i>):</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>gcloud config set project TWOJE_PROJECT_ID</code></pre></div>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>export PROJECT_ID=$(gcloud config get-value project)
+echo $PROJECT_ID</code></pre></div>
+<p>Drugie polecenie powinno wypisać ID Twojego projektu.</p>
+<h3>Włącz potrzebne usługi</h3>
+<p>Vertex AI daje dostęp do Gemini, a trzy pozostałe usługi są potrzebne do deployu. Włączenie trwa około minuty.</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>gcloud services enable \
+  aiplatform.googleapis.com \
+  run.googleapis.com \
+  artifactregistry.googleapis.com \
+  cloudbuild.googleapis.com \
+  storage.googleapis.com</code></pre></div>
+<h3>Utwórz folder i zainstaluj ADK</h3>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>mkdir -p ~/warsztat-agenci &amp;&amp; cd ~/warsztat-agenci
+python3 -m venv .venv
+source .venv/bin/activate
+pip install google-adk python-dotenv google-cloud-storage</code></pre></div>
+<p>Sprawdź, czy ADK się zainstalował:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>adk --version</code></pre></div>
+<div class="note warn"><strong>Uwaga</strong><div>Cloud Shell wyłącza się po chwili bezczynności. Jeśli tak się stanie, po ponownym otwarciu wklej:<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>cd ~/warsztat-agenci &amp;&amp; source .venv/bin/activate
+export PROJECT_ID=$(gcloud config get-value project)</code></pre></div></div></div>
+</section><section class="step" id="krok-4" data-i="3" hidden><p class="stepno">Krok 4 z 9 · 10 min</p><h2>Twój pierwszy agent</h2>
+<h3>Struktura projektu</h3>
+<p>Agent w ADK to zwykły folder z kodem w Pythonie. ADK szuka w pliku <code>agent.py</code> zmiennej <code>root_agent</code>, czyli głównego agenta.</p>
+<div class="code"><div class="code-h"><span>struktura</span><button class="copy" type="button">Kopiuj</button></div><pre><code>warsztat-agenci/
+└── asystent_sesji/
+    ├── __init__.py
+    ├── agent.py
+    ├── requirements.txt   (dodasz w kroku 5)
+    └── .env</code></pre></div>
+<h3>Utwórz pliki konfiguracyjne</h3>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>mkdir -p asystent_sesji
+echo &quot;from . import agent&quot; &gt; asystent_sesji/__init__.py</code></pre></div>
+<p>Plik <code>.env</code> mówi ADK, z jakiego modelu i projektu korzystać:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>cat &gt; asystent_sesji/.env &lt;&lt; EOF
+GOOGLE_GENAI_USE_VERTEXAI=TRUE
+GOOGLE_CLOUD_PROJECT=$PROJECT_ID
+GOOGLE_CLOUD_LOCATION=global
+MODEL=gemini-3.5-flash
+MATERIALS_BUCKET=gdg-asystent-sesji-materialy
+EOF
+cat asystent_sesji/.env</code></pre></div>
+<p><code>GOOGLE_GENAI_USE_VERTEXAI=TRUE</code> oznacza, że Gemini działa przez Vertex AI w Twoim projekcie i korzysta z kredytów. Nie potrzebujesz klucza API. Sprawdź, czy w linii <code>GOOGLE_CLOUD_PROJECT</code> jest ID Twojego projektu. <code>MATERIALS_BUCKET</code> to bucket z notatkami do nauki, którego użyjesz w kroku 5.</p>
+<h3>Napisz agenta</h3>
+<p>Wklej całość do terminala. Polecenie utworzy plik <code>agent.py</code>:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>cat &gt; asystent_sesji/agent.py &lt;&lt; &#x27;EOF&#x27;
+import os
+from dotenv import load_dotenv
+from google.adk.agents import Agent
+
+load_dotenv()
+MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
+
+root_agent = Agent(
+    name=&quot;asystent_sesji&quot;,
+    model=MODEL,
+    description=&quot;Asystent, który pomaga studentom zaplanować naukę do sesji.&quot;,
+    instruction=&quot;&quot;&quot;Jesteś asystentem sesji dla studentów.
+Pomagasz zaplanować naukę do egzaminów: pytasz o przedmioty, terminy
+i o to, ile czasu dziennie student ma na naukę, a potem układasz
+konkretny plan.
+Odpowiadaj po polsku, krótko i konkretnie.&quot;&quot;&quot;,
+)
+EOF</code></pre></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Pole</th><th>Do czego służy</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>Nazwa agenta, bez spacji i polskich znaków.</td></tr>
+<tr><td><code>model</code></td><td>Model Gemini, z którego korzysta agent.</td></tr>
+<tr><td><code>description</code></td><td>Krótki opis. Przyda się, gdy agentów będzie kilku.</td></tr>
+<tr><td><code>instruction</code></td><td>Najważniejsza część: rola, zadanie i zasady agenta.</td></tr>
+</tbody></table></div>
+<h3>Uruchom interfejs deweloperski</h3>
+<p>Uruchom polecenie w folderze <code>warsztat-agenci</code>, a nie w folderze agenta:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>adk web --port 8080</code></pre></div>
+<ol>
+<li>W pasku Cloud Shell kliknij <b>Web preview</b> (ikona oka), a potem <b>Preview on port 8080</b>.</li>
+<li>W nowej karcie, w lewym górnym rogu, wybierz agenta <b>asystent_sesji</b>.</li>
+<li>Porozmawiaj z nim, na przykład:</li>
+</ol>
+<div class="prompts"><span>Cześć! Pomożesz mi z sesją?</span><span>Mam egzaminy z analizy i baz danych pod koniec stycznia. Ułóż mi plan.</span><span>Jaki dziś jest dzień?</span></div>
+<div class="note tip"><strong>Obserwacja</strong><div>Zwróć uwagę, że agent nie zna dzisiejszej daty ani Twoich egzaminów. Musi o nie pytać albo zgaduje. W następnym kroku to naprawimy.</div></div>
+<p>Kiedy skończysz, zatrzymaj serwer w terminalu skrótem <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+<details><summary>Coś nie działa?</summary>
+<ul>
+<li><b>Agenta nie ma na liście:</b> uruchom <code>adk web</code> z folderu <code>~/warsztat-agenci</code>.</li>
+<li><b>Port jest zajęty:</b> użyj <code>adk web --port 8081</code> i otwórz podgląd na porcie 8081.</li>
+<li><b>Błąd 404 albo „model not found”:</b> sprawdź, czy w <code>.env</code> jest <code>GOOGLE_CLOUD_LOCATION=global</code>.</li>
+<li><b>Błąd uprawnień albo „API not enabled”:</b> wróć do kroku 3 i ponownie włącz usługi.</li>
+<li><b>Podgląd w przeglądarce nie działa:</b> porozmawiaj z agentem w terminalu poleceniem <code>adk run asystent_sesji</code>.</li>
+</ul></details>
+</section><section class="step" id="krok-5" data-i="4" hidden><p class="stepno">Krok 5 z 9 · 25 min</p><h2>Narzędzia i materiały z Cloud Storage</h2>
+<p>Narzędzie to <b>zwykła funkcja w Pythonie</b>. ADK czyta jej nazwę, typy i <b>docstring</b>, a potem przekazuje ten opis modelowi. Na tej podstawie model sam decyduje, kiedy funkcję wywołać.</p>
+<div class="note tip"><strong>Ważne</strong><div>Docstring nie jest tu komentarzem dla programisty. To instrukcja dla modelu, która mówi mu, do czego służy narzędzie. Im lepiej go opiszesz, tym lepiej agent go używa.</div></div>
+<h3>Zobacz materiały do nauki</h3>
+<p>Prowadząca przygotowała bucket z notatkami do każdego przedmiotu. Sprawdź, co w nim jest:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>gcloud storage ls -r gs://gdg-asystent-sesji-materialy/**</code></pre></div>
+<p>Zobaczysz po dwa pliki <code>.md</code> dla każdego przedmiotu, np. <code>bazy-danych/01-model-relacyjny-i-sql.md</code>. Możesz podejrzeć jeden z nich:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>gcloud storage cat gs://gdg-asystent-sesji-materialy/bazy-danych/01-model-relacyjny-i-sql.md | head -20</code></pre></div>
+<h3>Dodaj cztery narzędzia</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Narzędzie</th><th>Co robi</th></tr></thead>
+<tbody>
+<tr><td><code>get_today()</code></td><td>Zwraca dzisiejszą datę. Model sam jej nie zna, więc bez tego narzędzia zgadywałby.</td></tr>
+<tr><td><code>get_exam_schedule()</code></td><td>Zwraca listę egzaminów. Na warsztacie to dane wpisane w kod. W prawdziwej aplikacji byłoby to np. zapytanie do USOS albo kalendarza.</td></tr>
+<tr><td><code>list_materials()</code></td><td>Listuje pliki z notatkami w buckecie, dla wszystkich przedmiotów albo jednego.</td></tr>
+<tr><td><code>read_material()</code></td><td>Czyta treść jednego pliku z bucketu.</td></tr>
+</tbody></table></div>
+<p>Dwa ostatnie narzędzia korzystają z biblioteki <code>google-cloud-storage</code>. W Cloud Shell i na Cloud Run uwierzytelnianie działa automatycznie, więc nie podajesz żadnych kluczy. Błąd zwracamy agentowi jako tekst (<code>{"error": ...}</code>), żeby mógł powiedzieć, co poszło nie tak, zamiast się wywrócić.</p>
+<p>Wklej całość. Polecenie nadpisze <code>agent.py</code> nową wersją:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>cat &gt; asystent_sesji/agent.py &lt;&lt; &#x27;EOF&#x27;
+import os
+from datetime import date
+from dotenv import load_dotenv
+from google.cloud import storage
+from google.adk.agents import Agent
+
+load_dotenv()
+MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
+BUCKET = os.getenv(&quot;MATERIALS_BUCKET&quot;, &quot;gdg-asystent-sesji-materialy&quot;)
+storage_client = storage.Client()
+
+# ---------- NARZĘDZIA: zwykłe funkcje w Pythonie ----------
+def get_today() -&gt; dict:
+    &quot;&quot;&quot;Zwraca dzisiejszą datę (RRRR-MM-DD).
+
+    Używaj zawsze, zanim policzysz, ile dni zostało do egzaminu.
+    &quot;&quot;&quot;
+    return {&quot;today&quot;: date.today().isoformat()}
+
+def get_exam_schedule() -&gt; dict:
+    &quot;&quot;&quot;Zwraca listę egzaminów studenta w nadchodzącej sesji.
+
+    Każdy egzamin ma: przedmiot, datę (RRRR-MM-DD), godzinę,
+    poziom trudności (low / medium / high) i folder z materiałami
+    do nauki w Cloud Storage.
+    &quot;&quot;&quot;
+    return {
+        &quot;exams&quot;: [
+            {&quot;subject&quot;: &quot;Analiza matematyczna&quot;, &quot;date&quot;: &quot;2027-01-28&quot;, &quot;time&quot;: &quot;10:00&quot;, &quot;difficulty&quot;: &quot;high&quot;, &quot;folder&quot;: &quot;analiza-matematyczna&quot;},
+            {&quot;subject&quot;: &quot;Bazy danych&quot;, &quot;date&quot;: &quot;2027-02-01&quot;, &quot;time&quot;: &quot;12:00&quot;, &quot;difficulty&quot;: &quot;medium&quot;, &quot;folder&quot;: &quot;bazy-danych&quot;},
+            {&quot;subject&quot;: &quot;Algorytmy i struktury danych&quot;, &quot;date&quot;: &quot;2027-02-04&quot;, &quot;time&quot;: &quot;09:00&quot;, &quot;difficulty&quot;: &quot;high&quot;, &quot;folder&quot;: &quot;algorytmy&quot;},
+            {&quot;subject&quot;: &quot;Sieci komputerowe&quot;, &quot;date&quot;: &quot;2027-02-08&quot;, &quot;time&quot;: &quot;14:00&quot;, &quot;difficulty&quot;: &quot;medium&quot;, &quot;folder&quot;: &quot;sieci-komputerowe&quot;},
+            {&quot;subject&quot;: &quot;Język angielski&quot;, &quot;date&quot;: &quot;2027-02-10&quot;, &quot;time&quot;: &quot;11:00&quot;, &quot;difficulty&quot;: &quot;low&quot;, &quot;folder&quot;: &quot;jezyk-angielski&quot;},
+        ]
+    }
+
+
+def list_materials(subject: str = &quot;&quot;) -&gt; dict:
+    &quot;&quot;&quot;Zwraca listę plików z materiałami do nauki z Cloud Storage.
+
+    Args:
+        subject: folder przedmiotu, np. &quot;bazy-danych&quot; (pole &quot;folder&quot;
+            z get_exam_schedule). Pusty tekst zwraca pliki wszystkich
+            przedmiotów.
+    &quot;&quot;&quot;
+    try:
+        prefix = subject.strip(&quot;/&quot;) + &quot;/&quot; if subject else &quot;&quot;
+        files = [b.name for b in storage_client.list_blobs(BUCKET, prefix=prefix)
+                 if not b.name.endswith(&quot;/&quot;)]
+        return {&quot;bucket&quot;: BUCKET, &quot;files&quot;: files}
+    except Exception as e:
+        return {&quot;error&quot;: str(e)}
+
+
+def read_material(path: str) -&gt; dict:
+    &quot;&quot;&quot;Zwraca pełną treść jednego pliku z materiałami do nauki.
+
+    Args:
+        path: ścieżka pliku z wyniku list_materials,
+            np. &quot;bazy-danych/01-model-relacyjny-i-sql.md&quot;.
+    &quot;&quot;&quot;
+    try:
+        text = storage_client.bucket(BUCKET).blob(path).download_as_text()
+        return {&quot;path&quot;: path, &quot;content&quot;: text}
+    except Exception as e:
+        return {&quot;error&quot;: str(e)}
+
+
+# ---------- AGENT ----------
+root_agent = Agent(
+    name=&quot;asystent_sesji&quot;,
+    model=MODEL,
+    description=&quot;Asystent, który pomaga studentom przygotować się do sesji.&quot;,
+    instruction=&quot;&quot;&quot;Jesteś asystentem sesji dla studentów.
+Pomagasz zaplanować naukę i uczyć się z materiałów.
+
+Plan nauki:
+- Zanim ułożysz plan, sprawdź dzisiejszą datę i listę egzaminów
+  za pomocą narzędzi.
+- Jeśli student nie napisał, ile godzin dziennie może się uczyć, zapytaj.
+- Trudniejsze przedmioty dostają więcej czasu.
+  Dzień przed egzaminem to powtórka.
+- Jeśli do egzaminów zostało dużo czasu, pokaż plan tygodniami,
+  a dzień po dniu tylko ostatnie 2 tygodnie.
+- W planie wskaż, z których plików z materiałami korzystać.
+
+Nauka z materiałów:
+- Gdy student prosi o podsumowanie, wyjaśnienie albo test,
+  znajdź pliki narzędziem list_materials i przeczytaj je
+  narzędziem read_material.
+- Opieraj się tylko na treści materiałów. Jeśli czegoś w nich nie ma,
+  powiedz o tym.
+
+Odpowiadaj po polsku, krótko i konkretnie.&quot;&quot;&quot;,
+    tools=[get_today, get_exam_schedule, list_materials, read_material],
+)
+EOF</code></pre></div>
+<p>Zwróć uwagę na ostatnią linię agenta: <code>tools=[get_today, get_exam_schedule, list_materials, read_material]</code>. Tak przekazujesz agentowi narzędzia.</p>
+<p>Agent korzysta teraz z dodatkowej biblioteki. Zapisz ją w <code>requirements.txt</code>, żeby trafiła też do kontenera przy deployu (krok 6):</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>echo &quot;google-cloud-storage&quot; &gt; asystent_sesji/requirements.txt</code></pre></div>
+<h3>Przetestuj</h3>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>adk web --port 8080</code></pre></div>
+<p>Odśwież kartę z podglądem i napisz:</p>
+<div class="prompts"><span>Ułóż mi plan nauki do sesji, mam 3 godziny dziennie.</span></div>
+<h3>Zajrzyj pod maskę</h3>
+<p>W czacie, nad odpowiedzią agenta, zobaczysz wywołania narzędzi. Kliknij je i przejrzyj zdarzenia w lewym panelu (zakładki <b>Events</b> i <b>Trace</b>). Zobaczysz po kolei:</p>
+<ol>
+<li><b>functionCall</b>: model prosi o wywołanie <code>get_today</code> i <code>get_exam_schedule</code>,</li>
+<li><b>functionResponse</b>: wynik Twojej funkcji wraca do modelu,</li>
+<li>odpowiedź końcową, czyli plan zbudowany na prawdziwych danych.</li>
+</ol>
+<h3>Ucz się z materiałów</h3>
+<p>Teraz poproś o coś, czego nie ma w kalendarzu:</p>
+<div class="prompts"><span>Zrób mi podsumowanie z baz danych.</span><span>Zrób mi test z 5 pytań z sieci komputerowych.</span><span>Wytłumacz mi programowanie dynamiczne na przykładzie z notatek.</span></div>
+<p>W zdarzeniach zobaczysz, że agent najpierw wywołuje <code>list_materials</code>, żeby znaleźć pliki, a potem <code>read_material</code>, żeby je przeczytać. Nikt mu nie podał ścieżek plików: sam je znalazł.</p>
+<h3>Poeksperymentuj</h3>
+<div class="prompts"><span>Nie uczę się w weekendy, popraw plan.</span><span>Który egzamin jest najbardziej zagrożony?</span><span>Co jest w notatkach o fizyce kwantowej?</span></div>
+<p>Ostatnie pytanie sprawdza, czy agent przyzna, że takich materiałów nie ma, zamiast coś wymyślić.</p>
+<ul>
+<li>Agent pamięta wcześniejszą rozmowę, bo ADK przechowuje <b>sesję</b>. Kliknij <b>New session</b>, żeby zacząć od zera.</li>
+<li><b>Zadanie:</b> wpisz w <code>get_exam_schedule()</code> swoje prawdziwe egzaminy (w Cloud Shell możesz kliknąć <b>Open Editor</b>, żeby edytować plik). Zrestartuj <code>adk web</code> i sprawdź plan.</li>
+<li><b>Eksperyment:</b> zmień docstring <code>get_today</code> na coś niejasnego, np. <code>"""Funkcja pomocnicza."""</code>. Czy agent nadal po nią sięga?</li>
+</ul>
+<p>Na koniec zatrzymaj serwer (<kbd>Ctrl</kbd> + <kbd>C</kbd>).</p>
+</section><section class="step" id="krok-6" data-i="5" hidden><p class="stepno">Krok 6 z 9 · 15 min</p><h2>Deploy na Cloud Run</h2>
+<p>Twój agent działa w Cloud Shell. Teraz wdrożysz go do chmury, żeby miał własny adres URL.</p>
+<h3>Nadaj uprawnienia</h3>
+<p>Cloud Build i Cloud Run działają jako domyślne konto serwisowe projektu. To konto potrzebuje uprawnień do budowania kontenera i korzystania z Gemini:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>export PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format=&quot;value(projectNumber)&quot;)
+
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member=&quot;serviceAccount:${PROJECT_NUMBER}-compute@developer.gserviceaccount.com&quot; \
+  --role=&quot;roles/cloudbuild.builds.builder&quot;
+
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member=&quot;serviceAccount:${PROJECT_NUMBER}-compute@developer.gserviceaccount.com&quot; \
+  --role=&quot;roles/aiplatform.user&quot;</code></pre></div>
+<h3>Wdróż agenta</h3>
+<p>Uruchom z folderu <code>~/warsztat-agenci</code>:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>adk deploy cloud_run \
+  --project=$PROJECT_ID \
+  --region=europe-central2 \
+  --service_name=asystent-sesji \
+  --with_ui \
+  ./asystent_sesji \
+  -- \
+  --set-env-vars GOOGLE_GENAI_USE_VERTEXAI=TRUE,GOOGLE_CLOUD_PROJECT=$PROJECT_ID,GOOGLE_CLOUD_LOCATION=global,MODEL=gemini-3.5-flash,MATERIALS_BUCKET=gdg-asystent-sesji-materialy</code></pre></div>
+<ul>
+<li><code>--with_ui</code> wdraża agenta razem z tym samym interfejsem, którego używałeś lokalnie.</li>
+<li><code>europe-central2</code> to region w Warszawie.</li>
+<li>Po <code>--</code> są parametry przekazywane do Cloud Run, tu zmienne środowiskowe.</li>
+</ul>
+<p>W trakcie deployu terminal zada dwa pytania:</p>
+<ul>
+<li>o utworzenie repozytorium w Artifact Registry: odpowiedz <kbd>Y</kbd>,</li>
+<li>o dostęp bez uwierzytelniania (<i>allow unauthenticated</i>): odpowiedz <kbd>y</kbd>.</li>
+</ul>
+<h3>Co się teraz dzieje</h3>
+<div class="pipe" aria-label="Etapy deployu">
+  <div><b>Twój kod</b><span>folder asystent_sesji</span></div>
+  <div><b>Cloud Build</b><span>buduje obraz kontenera</span></div>
+  <div><b>Artifact Registry</b><span>przechowuje obraz</span></div>
+  <div><b>Cloud Run</b><span>uruchamia usługę z adresem URL</span></div>
+</div>
+<p>Deploy trwa kilka minut. Gdy się skończy, terminal wypisze <b>Service URL</b>. Otwórz go, wybierz agenta i sprawdź, czy działa tak samo jak lokalnie. Teraz możesz wysłać link znajomym.</p>
+<div class="note warn"><strong>Uwaga</strong><div>Link jest publiczny: każdy, kto go ma, korzysta z Gemini na Twoim projekcie i z Twoich kredytów. Po warsztacie usuń usługę (krok 9).</div></div>
+<details><summary>Coś nie działa?</summary>
+<ul>
+<li><b>Błąd uprawnień podczas budowania:</b> upewnij się, że oba polecenia <code>add-iam-policy-binding</code> się wykonały, i spróbuj ponownie.</li>
+<li><b>Strona działa, ale agent zwraca błąd:</b> w konsoli wejdź w <b>Cloud Run → asystent-sesji → Logs</b> i poszukaj komunikatu o błędzie.</li>
+<li><b>Błąd <code>No module named google.cloud.storage</code> w logach:</b> sprawdź, czy istnieje plik <code>asystent_sesji/requirements.txt</code> z krokiem 5, i wdróż ponownie.</li>
+<li><b>Pusta zmienna <code>PROJECT_ID</code>:</b> wykonaj ponownie <code>export PROJECT_ID=$(gcloud config get-value project)</code>.</li>
+</ul></details>
+</section><section class="step" id="krok-7" data-i="6" hidden><p class="stepno">Krok 7 z 9 · 10 min</p><h2>Bonus: zespół agentów</h2>
+<p>Jeden agent z czterema narzędziami robi już sporo. Przy większych zadaniach lepiej podzielić pracę: każdy agent ma jedną rolę i tylko te narzędzia, których potrzebuje. Zbudujemy zespół z <b>koordynatorem</b>, który kieruje prośbę do właściwego specjalisty.</p>
+<div class="pipe three" aria-label="Zespół agentów">
+  <div><b>asystent_sesji</b><span>koordynator: czyta prośbę i przekazuje ją dalej</span></div>
+  <div><b>planista</b><span>plan nauki: get_today, get_exam_schedule, list_materials</span></div>
+  <div><b>korepetytor</b><span>podsumowania i testy: list_materials, read_material</span></div>
+</div>
+<ul>
+<li><code>sub_agents=[planista, korepetytor]</code> zamienia agenta w koordynatora. Model sam decyduje, komu przekazać rozmowę, na podstawie pola <code>description</code> każdego sub-agenta.</li>
+<li>Dlatego <code>description</code> ma tu znaczenie: to „wizytówka”, po której koordynator wybiera specjalistę.</li>
+<li>Każdy agent ma własną, krótką instrukcję. Łatwiej je poprawiać niż jedną długą.</li>
+</ul>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>cat &gt; asystent_sesji/agent.py &lt;&lt; &#x27;EOF&#x27;
+import os
+from datetime import date
+from dotenv import load_dotenv
+from google.cloud import storage
+from google.adk.agents import Agent
+
+load_dotenv()
+MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
+BUCKET = os.getenv(&quot;MATERIALS_BUCKET&quot;, &quot;gdg-asystent-sesji-materialy&quot;)
+storage_client = storage.Client()
+
+# ---------- NARZĘDZIA ----------
+def get_today() -&gt; dict:
+    &quot;&quot;&quot;Zwraca dzisiejszą datę (RRRR-MM-DD).
+
+    Używaj zawsze, zanim policzysz, ile dni zostało do egzaminu.
+    &quot;&quot;&quot;
+    return {&quot;today&quot;: date.today().isoformat()}
+
+def get_exam_schedule() -&gt; dict:
+    &quot;&quot;&quot;Zwraca listę egzaminów studenta w nadchodzącej sesji.
+
+    Każdy egzamin ma: przedmiot, datę (RRRR-MM-DD), godzinę,
+    poziom trudności (low / medium / high) i folder z materiałami
+    do nauki w Cloud Storage.
+    &quot;&quot;&quot;
+    return {
+        &quot;exams&quot;: [
+            {&quot;subject&quot;: &quot;Analiza matematyczna&quot;, &quot;date&quot;: &quot;2027-01-28&quot;, &quot;time&quot;: &quot;10:00&quot;, &quot;difficulty&quot;: &quot;high&quot;, &quot;folder&quot;: &quot;analiza-matematyczna&quot;},
+            {&quot;subject&quot;: &quot;Bazy danych&quot;, &quot;date&quot;: &quot;2027-02-01&quot;, &quot;time&quot;: &quot;12:00&quot;, &quot;difficulty&quot;: &quot;medium&quot;, &quot;folder&quot;: &quot;bazy-danych&quot;},
+            {&quot;subject&quot;: &quot;Algorytmy i struktury danych&quot;, &quot;date&quot;: &quot;2027-02-04&quot;, &quot;time&quot;: &quot;09:00&quot;, &quot;difficulty&quot;: &quot;high&quot;, &quot;folder&quot;: &quot;algorytmy&quot;},
+            {&quot;subject&quot;: &quot;Sieci komputerowe&quot;, &quot;date&quot;: &quot;2027-02-08&quot;, &quot;time&quot;: &quot;14:00&quot;, &quot;difficulty&quot;: &quot;medium&quot;, &quot;folder&quot;: &quot;sieci-komputerowe&quot;},
+            {&quot;subject&quot;: &quot;Język angielski&quot;, &quot;date&quot;: &quot;2027-02-10&quot;, &quot;time&quot;: &quot;11:00&quot;, &quot;difficulty&quot;: &quot;low&quot;, &quot;folder&quot;: &quot;jezyk-angielski&quot;},
+        ]
+    }
+
+
+def list_materials(subject: str = &quot;&quot;) -&gt; dict:
+    &quot;&quot;&quot;Zwraca listę plików z materiałami do nauki z Cloud Storage.
+
+    Args:
+        subject: folder przedmiotu, np. &quot;bazy-danych&quot; (pole &quot;folder&quot;
+            z get_exam_schedule). Pusty tekst zwraca pliki wszystkich
+            przedmiotów.
+    &quot;&quot;&quot;
+    try:
+        prefix = subject.strip(&quot;/&quot;) + &quot;/&quot; if subject else &quot;&quot;
+        files = [b.name for b in storage_client.list_blobs(BUCKET, prefix=prefix)
+                 if not b.name.endswith(&quot;/&quot;)]
+        return {&quot;bucket&quot;: BUCKET, &quot;files&quot;: files}
+    except Exception as e:
+        return {&quot;error&quot;: str(e)}
+
+
+def read_material(path: str) -&gt; dict:
+    &quot;&quot;&quot;Zwraca pełną treść jednego pliku z materiałami do nauki.
+
+    Args:
+        path: ścieżka pliku z wyniku list_materials,
+            np. &quot;bazy-danych/01-model-relacyjny-i-sql.md&quot;.
+    &quot;&quot;&quot;
+    try:
+        text = storage_client.bucket(BUCKET).blob(path).download_as_text()
+        return {&quot;path&quot;: path, &quot;content&quot;: text}
+    except Exception as e:
+        return {&quot;error&quot;: str(e)}
+
+
+# ---------- AGENT 1: planista ----------
+planista = Agent(
+    name=&quot;planista&quot;,
+    model=MODEL,
+    description=&quot;Układa plan nauki do sesji na podstawie terminów egzaminów.&quot;,
+    instruction=&quot;&quot;&quot;Jesteś planistą nauki do sesji.
+Sprawdź narzędziami dzisiejszą datę i listę egzaminów, a potem
+ułóż plan nauki. Uwzględnij wszystko, co napisał student
+(liczbę godzin dziennie, dni wolne itp.).
+Trudniejsze przedmioty dostają więcej czasu, dzień przed egzaminem
+to powtórka. Jeśli do egzaminów zostało dużo czasu, pokaż plan
+tygodniami, a dzień po dniu tylko ostatnie 2 tygodnie.
+Przy każdym przedmiocie wskaż pliki z materiałami (list_materials).
+Pisz po polsku.&quot;&quot;&quot;,
+    tools=[get_today, get_exam_schedule, list_materials],
+)
+
+# ---------- AGENT 2: korepetytor ----------
+korepetytor = Agent(
+    name=&quot;korepetytor&quot;,
+    model=MODEL,
+    description=&quot;Robi podsumowania i testy z materiałów do nauki.&quot;,
+    instruction=&quot;&quot;&quot;Jesteś cierpliwym korepetytorem.
+Pracujesz wyłącznie na materiałach z Cloud Storage: znajdź pliki
+narzędziem list_materials i przeczytaj je narzędziem read_material.
+
+- Podsumowanie: 5-7 najważniejszych punktów, prostym językiem,
+  z jednym przykładem.
+- Test: 5 pytań jednokrotnego wyboru (A-D) na podstawie materiałów.
+  Klucz odpowiedzi z krótkim wyjaśnieniem podaj na końcu,
+  w osobnej sekcji &quot;Odpowiedzi&quot;.
+- Jeśli czegoś nie ma w materiałach, powiedz o tym.
+Pisz po polsku.&quot;&quot;&quot;,
+    tools=[get_exam_schedule, list_materials, read_material],
+)
+
+# ---------- KOORDYNATOR: kieruje prośbę do właściwego agenta ----------
+root_agent = Agent(
+    name=&quot;asystent_sesji&quot;,
+    model=MODEL,
+    description=&quot;Asystent sesji: plan nauki, podsumowania i testy.&quot;,
+    instruction=&quot;&quot;&quot;Jesteś asystentem sesji dla studentów.
+Sam nie odpowiadasz merytorycznie. Przekaż rozmowę właściwemu agentowi:
+- planista: plan nauki, terminy, ile czasu zostało,
+- korepetytor: podsumowania, wyjaśnienia i testy z materiałów.
+Jeśli nie wiesz, o co chodzi studentowi, dopytaj krótko po polsku.&quot;&quot;&quot;,
+    sub_agents=[planista, korepetytor],
+)
+EOF</code></pre></div>
+<p>Uruchom <code>adk web --port 8080</code> i sprawdź, kto odpowiada:</p>
+<div class="prompts"><span>Ułóż mi plan na sesję, mam 4 godziny dziennie.</span><span>Zrób mi test z algorytmów.</span><span>Streść mi notatki z angielskiego.</span></div>
+<p>W panelu zdarzeń zobaczysz <code>transfer_to_agent</code>: koordynator przekazuje rozmowę planiście albo korepetytorowi, a ten wywołuje swoje narzędzia.</p>
+<div class="note tip"><strong>Wskazówka</strong><div>Chcesz mieć tę wersję w chmurze? Uruchom ponownie komendę deploy z kroku 6. Cloud Run podmieni usługę na nową wersję.</div></div>
+</section><section class="step" id="krok-8" data-i="7" hidden><p class="stepno">Krok 8 z 9 · 5 min</p><h2>Challenge</h2>
+<p>Wybierz jedno zadanie i rozbuduj swojego agenta. Najciekawsze wyniki pokażemy na koniec.</p>
+<ul class="cards">
+<li><b>Dni wolne.</b> Dodaj narzędzie <code>get_busy_days()</code>, które zwraca dni, w które nie możesz się uczyć, i każ agentowi je uwzględnić.</li>
+<li><b>Osobowość.</b> Zmień instrukcję: niech agent będzie surowym trenerem albo wyluzowanym starszym kolegą z roku.</li>
+<li><b>Licznik godzin.</b> Dodaj narzędzie, które sumuje godziny nauki na każdy przedmiot, i poproś agenta o podsumowanie.</li>
+<li><b>Trzeci specjalista.</b> Dodaj do <code>sub_agents</code> agenta „fiszki”, który z materiałów robi 10 fiszek pytanie–odpowiedź.</li>
+<li><b>Quiz na żywo.</b> Zmień instrukcję korepetytora tak, żeby zadawał pytania po jednym, czekał na odpowiedź i ją oceniał.</li>
+<li><b>Własne notatki.</b> Utwórz własny bucket, wrzuć do niego swoje notatki (<code>gcloud storage cp</code>) i ustaw jego nazwę w <code>MATERIALS_BUCKET</code> w pliku <code>.env</code>.</li>
+</ul>
+<div class="note tip"><strong>Wskazówka</strong><div>Możesz poprosić asystenta AI do kodowania (np. Antigravity albo Gemini w Cloud Shell Editor) o napisanie nowego narzędzia. Sprawdź potem w zakładce Events, czy agent rzeczywiście go używa.</div></div>
+</section><section class="step" id="krok-9" data-i="8" hidden><p class="stepno">Krok 9 z 9 · 5 min</p><h2>Sprzątanie i co dalej</h2>
+<h3>Posprzątaj po warsztacie</h3>
+<p>Usuń usługę i repozytorium z obrazem, żeby nikt nie korzystał z Twoich kredytów:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>gcloud run services delete asystent-sesji --region=europe-central2 --quiet
+gcloud artifacts repositories delete cloud-run-source-deploy --location=europe-central2 --quiet</code></pre></div>
+<h3>Co zbudowałeś</h3>
+<ul>
+<li>agenta w Google ADK z instrukcją i modelem Gemini,</li>
+<li>cztery narzędzia w Pythonie, które agent sam wywołuje, w tym dwa czytające pliki z Cloud Storage,</li>
+<li>zespół agentów z koordynatorem, planistą i korepetytorem (bonus),</li>
+<li>publiczną aplikację na Cloud Run.</li>
+</ul>
+<h3>Co dalej</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Temat</th><th>Po co</th></tr></thead>
+<tbody>
+<tr><td>Vertex AI Agent Engine</td><td>Zarządzane środowisko dla agentów w produkcji: sesje, pamięć długoterminowa, skalowanie.</td></tr>
+<tr><td>Agent2Agent (A2A)</td><td>Protokół, przez który agenci z różnych systemów rozmawiają ze sobą.</td></tr>
+<tr><td>Ewaluacje w ADK</td><td>Automatyczne testy, które sprawdzają, czy agent odpowiada i używa narzędzi tak, jak powinien.</td></tr>
+<tr><td>Gemini Enterprise</td><td>Miejsce, w którym firmy udostępniają agentów pracownikom, z dostępem do firmowych danych.</td></tr>
+</tbody></table></div>
+<h3>Materiały</h3>
+<ul>
+<li><a href="https://google.github.io/adk-docs/">Dokumentacja ADK</a></li>
+<li><a href="https://codelabs.developers.google.com/build-ai-agent-google-adk">Oficjalny codelab: Build an AI Agent with Google ADK</a></li>
+</ul>
+<p class="thanks">Dzięki za udział!</p>
+</section>
+    <div class="pager"><button type="button" id="prev">← Wstecz</button><button type="button" class="next" id="next">Dalej →</button></div>
+  </main>
+</div>
+<script>
+{
+const steps=[...document.querySelectorAll('.step')];
+const links=[...document.querySelectorAll('#nav a')];
+const prev=document.getElementById('prev'),next=document.getElementById('next'),prog=document.getElementById('prog');
+let cur=0;
+const idx=()=>{const m=location.hash.match(/^#krok-(\d+)$/);const n=m?parseInt(m[1],10)-1:0;return n>=0&&n<steps.length?n:0};
+const show=(n,scroll)=>{
+  cur=n;
+  steps.forEach((s,i)=>{s.hidden=i!==n});
+  links.forEach((a,i)=>{a.classList.toggle('on',i===n);a.classList.toggle('done',i<n);if(i===n)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
+  prev.disabled=n===0;
+  next.disabled=n===steps.length-1;
+  prog.style.width=((n+1)/steps.length*100)+'%';
+  const a=links[n];if(a&&a.parentElement.scrollWidth>a.parentElement.clientWidth){a.parentElement.scrollTo({left:a.offsetLeft-12,behavior:'smooth'})}
+  if(scroll)window.scrollTo({top:0});
+};
+const go=n=>{if(n<0||n>=steps.length)return;if(location.hash!=='#krok-'+(n+1))location.hash='krok-'+(n+1);else show(n,true)};
+prev.addEventListener('click',()=>go(cur-1));
+next.addEventListener('click',()=>go(cur+1));
+window.addEventListener('hashchange',()=>show(idx(),true));
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const txt=b.closest('.code').querySelector('code').textContent;
+  try{await navigator.clipboard.writeText(txt);b.textContent='Skopiowano';b.classList.add('ok')}
+  catch(e){const r=document.createRange();r.selectNodeContents(b.closest('.code').querySelector('code'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Zaznaczono – Ctrl+C'}
+  setTimeout(()=>{b.textContent='Kopiuj';b.classList.remove('ok')},2000);
+}));
+show(idx(),false);
+}
+</script>
+</body>
+</html>
