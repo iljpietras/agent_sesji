@@ -229,12 +229,14 @@ table{font-size:14px}
 </ol>
 <div class="note tip"><strong>Uwaga</strong><div>Konsola może być po polsku albo po angielsku, zależnie od ustawień konta. Nazwy przycisków się różnią, ale ich położenie jest takie samo.</div></div>
 <h3>Wygeneruj klucz Gemini API</h3>
-<p>Agent będzie korzystał z modelu Gemini przez klucz z Google AI Studio. Klucz jest darmowy i nie wymaga konta rozliczeniowego.</p>
+<p>Agent będzie korzystał z modelu Gemini przez klucz z Google AI Studio, w darmowym progu.</p>
 <ol>
 <li>Wejdź na <a href="https://aistudio.google.com">aistudio.google.com</a> i zaloguj się tym samym kontem Gmail.</li>
-<li>Kliknij <b>Get API key</b>, a potem <b>Create API key</b>. Jeśli AI Studio zapyta o projekt, wybierz projekt utworzony przed chwilą.</li>
+<li>Kliknij <b>Get API key</b>, a potem <b>Create API key</b>.</li>
+<li>Kiedy AI Studio zapyta o projekt, wybierz utworzenie <b>nowego projektu</b>. Nie wybieraj projektu z kredytami utworzonego przed chwilą.</li>
 <li>Skopiuj klucz i zachowaj go na chwilę w notatniku. Wkleisz go w kroku 5.</li>
 </ol>
+<div class="note warn"><strong>Ważne</strong><div>Klucz musi pochodzić z projektu <b>bez</b> konta rozliczeniowego. Projekt z kredytami ma podpięty billing, więc Gemini API traktuje go jako płatny i odrzuca zapytania błędem 402. Projekt utworzony przez AI Studio korzysta z darmowego progu. Do Cloud Shell, Cloud Storage i Cloud Run nadal używasz projektu z kredytami.</div></div>
 <h3>Otwórz Cloud Shell</h3>
 <ol>
 <li>W prawym górnym rogu konsoli kliknij ikonę terminala <b>Activate Cloud Shell</b>. Na dole ekranu otworzy się terminal.</li>
@@ -351,6 +353,7 @@ EOF</code></pre></div>
 <li><b>Błąd „No API key was provided” albo „API key not valid”:</b> agent nie widzi poprawnego klucza. Sprawdź <code>cat asystent_sesji/.env</code>. Jeśli plik jest pusty, nie ma go albo linia <code>GOOGLE_API_KEY</code> jest pusta, wklej klucz ponownie (<code>read -s ...</code>) i utwórz plik od nowa poleceniami z tego kroku. Potem zatrzymaj <code>adk web</code> (<kbd>Ctrl</kbd> + <kbd>C</kbd>), uruchom go jeszcze raz i kliknij <b>New session</b>.</li>
 <li><b>Błąd 404 albo „model not found”:</b> sprawdź, czy w <code>.env</code> jest <code>MODEL=gemini-3.5-flash</code>.</li>
 <li><b>Błąd 429 albo „RESOURCE_EXHAUSTED”:</b> darmowy klucz ma limit zapytań na minutę. Odczekaj minutę i spróbuj ponownie.</li>
+<li><b>Błąd 402 „prepayment credits are depleted”:</b> klucz pochodzi z projektu z kontem rozliczeniowym. Utwórz nowy klucz w AI Studio, wybierając nowy projekt (krok 3), i wklej go ponownie.</li>
 <li><b>Błąd uprawnień albo „API not enabled”:</b> wróć do kroku 4 i ponownie włącz usługi.</li>
 <li><b>Podgląd w przeglądarce nie działa:</b> porozmawiaj z agentem w terminalu poleceniem <code>adk run asystent_sesji</code>.</li>
 </ul></details>
