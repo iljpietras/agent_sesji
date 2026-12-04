@@ -133,7 +133,7 @@ table{font-size:14px}
 </div></header>
 <div class="bar"><i id="prog"></i></div>
 <div class="wrap">
-  <nav aria-label="Kroki codelabu"><div class="list" id="nav"><a href="#krok-1" data-i="0"><span class="n">1</span><span class="t">Wprowadzenie</span><span class="m">5 min</span></a><a href="#krok-2" data-i="1"><span class="n">2</span><span class="t">Jak działa agent</span><span class="m">5 min</span></a><a href="#krok-3" data-i="2"><span class="n">3</span><span class="t">Konto, kredyty i projekt w Google Cloud</span><span class="m">10 min</span></a><a href="#krok-4" data-i="3"><span class="n">4</span><span class="t">Przygotowanie środowiska</span><span class="m">5 min</span></a><a href="#krok-5" data-i="4"><span class="n">5</span><span class="t">Twój pierwszy agent</span><span class="m">10 min</span></a><a href="#krok-6" data-i="5"><span class="n">6</span><span class="t">Narzędzia i materiały z Cloud Storage</span><span class="m">20 min</span></a><a href="#krok-7" data-i="6"><span class="n">7</span><span class="t">Deploy na Cloud Run</span><span class="m">15 min</span></a><a href="#krok-8" data-i="7"><span class="n">8</span><span class="t">Bonus: zespół agentów</span><span class="m">10 min</span></a><a href="#krok-9" data-i="8"><span class="n">9</span><span class="t">Challenge</span><span class="m">5 min</span></a><a href="#krok-10" data-i="9"><span class="n">10</span><span class="t">Sprzątanie i co dalej</span><span class="m">5 min</span></a></div></nav>
+  <nav aria-label="Kroki codelabu"><div class="list" id="nav"><a href="#krok-1" data-i="0"><span class="n">1</span><span class="t">Wprowadzenie</span><span class="m">5 min</span></a><a href="#krok-2" data-i="1"><span class="n">2</span><span class="t">Jak działa agent</span><span class="m">5 min</span></a><a href="#krok-3" data-i="2"><span class="n">3</span><span class="t">Konto, projekt i klucz Gemini</span><span class="m">10 min</span></a><a href="#krok-4" data-i="3"><span class="n">4</span><span class="t">Przygotowanie środowiska</span><span class="m">5 min</span></a><a href="#krok-5" data-i="4"><span class="n">5</span><span class="t">Twój pierwszy agent</span><span class="m">10 min</span></a><a href="#krok-6" data-i="5"><span class="n">6</span><span class="t">Narzędzia i materiały z Cloud Storage</span><span class="m">20 min</span></a><a href="#krok-7" data-i="6"><span class="n">7</span><span class="t">Deploy na Cloud Run</span><span class="m">15 min</span></a><a href="#krok-8" data-i="7"><span class="n">8</span><span class="t">Bonus: zespół agentów</span><span class="m">10 min</span></a><a href="#krok-9" data-i="8"><span class="n">9</span><span class="t">Challenge</span><span class="m">5 min</span></a><a href="#krok-10" data-i="9"><span class="n">10</span><span class="t">Sprzątanie i co dalej</span><span class="m">5 min</span></a></div></nav>
   <main>
     <section class="step" id="krok-1" data-i="0" hidden><p class="stepno">Krok 1 z 10 · 5 min</p><h2>Wprowadzenie</h2>
 <p class="lead">W tym codelabie zbudujesz własnego agenta AI: <b>asystenta sesji</b>. Agent sprawdza Twoje egzaminy, liczy, ile zostało czasu, i układa plan nauki. Czyta też notatki z <b>Cloud Storage</b> i robi z nich podsumowania oraz testy. Na koniec wdrożysz go w Google Cloud i dostaniesz link do działającej aplikacji, który możesz wysłać znajomym.</p>
@@ -190,12 +190,12 @@ table{font-size:14px}
 <tr><td>Instrukcja</td><td>Rola i zasady działania agenta, opisane zwykłym tekstem.</td></tr>
 <tr><td>Narzędzie</td><td>Funkcja w Pythonie, którą agent może sam wywołać.</td></tr>
 <tr><td>ADK</td><td>Open source’owy framework Google do budowania agentów. Daje gotowy interfejs do testów (<code>adk web</code>) i deploy jedną komendą.</td></tr>
-<tr><td>Vertex AI</td><td>Usługa Google Cloud, przez którą Twój projekt korzysta z modeli Gemini.</td></tr>
+<tr><td>Klucz Gemini API</td><td>Klucz z Google AI Studio, którym agent uwierzytelnia się przy wywołaniach modelu Gemini.</td></tr>
 <tr><td>Cloud Storage</td><td>Magazyn plików w Google Cloud. Pliki leżą w <i>bucketach</i>. Tu trzymamy notatki do nauki.</td></tr>
 <tr><td>Cloud Run</td><td>Usługa, która uruchamia kontener w chmurze i daje mu publiczny adres URL.</td></tr>
 </tbody></table></div>
-</section><section class="step" id="krok-3" data-i="2" hidden><p class="stepno">Krok 3 z 10 · 10 min</p><h2>Konto, kredyty i projekt w Google Cloud</h2>
-<p>Jeśli pierwszy raz korzystasz z Google Cloud, zacznij tutaj. Odbierzesz kredyty, za które zapłacisz za wszystko na warsztacie, i utworzysz własny <b>projekt</b>, czyli „folder” w chmurze, w którym będą działać Twój agent i usługi.</p>
+</section><section class="step" id="krok-3" data-i="2" hidden><p class="stepno">Krok 3 z 10 · 10 min</p><h2>Konto, projekt i klucz Gemini</h2>
+<p>Jeśli pierwszy raz korzystasz z Google Cloud, zacznij tutaj. Odbierzesz kredyty, utworzysz własny <b>projekt</b>, czyli „folder” w chmurze, w którym będą działać Twój agent i usługi, a na koniec wygenerujesz klucz do modelu Gemini.</p>
 <div class="note tip"><strong>Wskazówka</strong><div>Najlepiej zrób ten krok przed warsztatem. Na zajęciach zostanie więcej czasu na budowanie agenta.</div></div>
 <h3>Odbierz kredyty</h3>
 <ol>
@@ -228,6 +228,13 @@ table{font-size:14px}
 <li>Sprawdź, czy nazwa Twojego projektu widnieje u góry konsoli, w selektorze projektów. Jeśli nie, kliknij selektor i wybierz projekt z listy.</li>
 </ol>
 <div class="note tip"><strong>Uwaga</strong><div>Konsola może być po polsku albo po angielsku, zależnie od ustawień konta. Nazwy przycisków się różnią, ale ich położenie jest takie samo.</div></div>
+<h3>Wygeneruj klucz Gemini API</h3>
+<p>Agent będzie korzystał z modelu Gemini przez klucz z Google AI Studio. Klucz jest darmowy i nie wymaga konta rozliczeniowego.</p>
+<ol>
+<li>Wejdź na <a href="https://aistudio.google.com">aistudio.google.com</a> i zaloguj się tym samym kontem Gmail.</li>
+<li>Kliknij <b>Get API key</b>, a potem <b>Create API key</b>. Jeśli AI Studio zapyta o projekt, wybierz projekt utworzony przed chwilą.</li>
+<li>Skopiuj klucz i zachowaj go na chwilę w notatniku. Wkleisz go w kroku 5.</li>
+</ol>
 <h3>Otwórz Cloud Shell</h3>
 <ol>
 <li>W prawym górnym rogu konsoli kliknij ikonę terminala <b>Activate Cloud Shell</b>. Na dole ekranu otworzy się terminal.</li>
@@ -249,9 +256,8 @@ echo &quot;export PROJECT_ID=$PROJECT_ID&quot; &gt;&gt; ~/.bashrc
 echo $PROJECT_ID</code></pre></div>
 <p>Ostatnie polecenie powinno wypisać ID Twojego projektu. Druga linia zapisuje je na stałe, więc po restarcie Cloud Shell nie trzeba go ustawiać od nowa. Jeśli zamiast ID widzisz pustą linię albo <code>(unset)</code>, wróć do pierwszego polecenia i sprawdź ID projektu.</p>
 <h3>Włącz potrzebne usługi</h3>
-<p>Vertex AI daje dostęp do Gemini, a trzy pozostałe usługi są potrzebne do deployu. Włączenie trwa około minuty.</p>
+<p>Te usługi są potrzebne do deployu (Cloud Run, Artifact Registry, Cloud Build) i do czytania notatek (Cloud Storage). Włączenie trwa około minuty.</p>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>gcloud services enable \
-  aiplatform.googleapis.com \
   run.googleapis.com \
   artifactregistry.googleapis.com \
   cloudbuild.googleapis.com \
@@ -277,17 +283,24 @@ export PROJECT_ID=$(gcloud config get-value project)</code></pre></div></div></d
 <h3>Utwórz pliki konfiguracyjne</h3>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>mkdir -p asystent_sesji
 echo &quot;from . import agent&quot; &gt; asystent_sesji/__init__.py</code></pre></div>
-<p>Plik <code>.env</code> mówi ADK, z jakiego modelu i projektu korzystać:</p>
+<p>Plik <code>.env</code> mówi ADK, z jakiego modelu korzystać i jakim kluczem się uwierzytelniać. Najpierw wklej swój klucz Gemini API z kroku 3. Polecenie poprosi o klucz i nie wyświetli go na ekranie:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>read -s -p &quot;Wklej klucz Gemini API i naciśnij Enter: &quot; GEMINI_KEY; echo</code></pre></div>
+<p>Teraz utwórz plik <code>.env</code>:</p>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>cat &gt; asystent_sesji/.env &lt;&lt; EOF
-GOOGLE_GENAI_USE_VERTEXAI=TRUE
+GOOGLE_GENAI_USE_VERTEXAI=FALSE
+GOOGLE_API_KEY=$GEMINI_KEY
 GOOGLE_CLOUD_PROJECT=$(gcloud config get-value project)
-GOOGLE_CLOUD_LOCATION=global
 MODEL=gemini-3.5-flash
 MATERIALS_BUCKET=gdg-asystent-sesji-materialy
 EOF
 cat asystent_sesji/.env</code></pre></div>
-<p>Sprawdź wynik <code>cat</code>: plik musi mieć 5 linii, a w linii <code>GOOGLE_CLOUD_PROJECT</code> musi być ID Twojego projektu, nie pusty tekst.</p>
-<p><code>GOOGLE_GENAI_USE_VERTEXAI=TRUE</code> oznacza, że Gemini działa przez Vertex AI w Twoim projekcie i korzysta z kredytów. Nie potrzebujesz klucza API. Sprawdź, czy w linii <code>GOOGLE_CLOUD_PROJECT</code> jest ID Twojego projektu. <code>MATERIALS_BUCKET</code> to bucket z notatkami do nauki, którego użyjesz w kroku 6.</p>
+<p>Sprawdź wynik <code>cat</code>: plik musi mieć 5 linii. W linii <code>GOOGLE_API_KEY</code> musi być Twój klucz, a w linii <code>GOOGLE_CLOUD_PROJECT</code> ID Twojego projektu. Żadna z nich nie może być pusta.</p>
+<ul>
+<li><code>GOOGLE_GENAI_USE_VERTEXAI=FALSE</code> i <code>GOOGLE_API_KEY</code>: agent woła Gemini przez klucz z Google AI Studio.</li>
+<li><code>GOOGLE_CLOUD_PROJECT</code>: Twój projekt, w którym działają Cloud Storage i Cloud Run.</li>
+<li><code>MATERIALS_BUCKET</code>: bucket z notatkami do nauki, którego użyjesz w kroku 6.</li>
+</ul>
+<div class="note warn"><strong>Uwaga</strong><div>Klucz API to hasło do Twojego limitu w Gemini. Nie wklejaj go w czat, na GitHuba ani w screenshoty.</div></div>
 <h3>Napisz agenta</h3>
 <p>Wklej całość do terminala. Polecenie utworzy plik <code>agent.py</code>:</p>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>cat &gt; asystent_sesji/agent.py &lt;&lt; &#x27;EOF&#x27;
@@ -296,8 +309,7 @@ from dotenv import load_dotenv
 from google.adk.agents import Agent
 
 load_dotenv(os.path.join(os.path.dirname(__file__), &quot;.env&quot;))
-os.environ.setdefault(&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;, &quot;TRUE&quot;)  # Gemini przez Vertex AI, bez klucza API
-os.environ[&quot;GOOGLE_CLOUD_LOCATION&quot;] = &quot;global&quot;  # Gemini wołamy z regionu global, niezależnie od regionu Cloud Run
+os.environ[&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;] = &quot;FALSE&quot;  # Gemini przez klucz z Google AI Studio (GOOGLE_API_KEY w .env)
 MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
 
 root_agent = Agent(
@@ -336,8 +348,9 @@ EOF</code></pre></div>
 <li><b>Agenta nie ma na liście:</b> uruchom <code>adk web</code> z folderu <code>~/warsztat-agenci</code>.</li>
 <li><b>Strona się otwiera, ale jest pusta, a w terminalu widać <code>403 Forbidden</code>:</b> uruchom <code>adk web</code> z parametrem <code>--allow_origins</code> dokładnie jak wyżej. Bez niego ADK blokuje zapytania z Web Preview.</li>
 <li><b>Port jest zajęty:</b> zamień w poleceniu <code>8080</code> na <code>8081</code> i otwórz podgląd na porcie 8081.</li>
-<li><b>Błąd „No API key was provided”:</b> agent nie widzi ustawień z <code>.env</code>. Sprawdź <code>cat asystent_sesji/.env</code>, a jeśli plik jest pusty albo go nie ma, utwórz go ponownie poleceniem z tego kroku. Potem zatrzymaj <code>adk web</code> (<kbd>Ctrl</kbd> + <kbd>C</kbd>), uruchom go jeszcze raz i kliknij <b>New session</b>.</li>
-<li><b>Błąd 404 albo „model not found”:</b> sprawdź, czy w <code>.env</code> jest <code>GOOGLE_CLOUD_LOCATION=global</code>.</li>
+<li><b>Błąd „No API key was provided” albo „API key not valid”:</b> agent nie widzi poprawnego klucza. Sprawdź <code>cat asystent_sesji/.env</code>. Jeśli plik jest pusty, nie ma go albo linia <code>GOOGLE_API_KEY</code> jest pusta, wklej klucz ponownie (<code>read -s ...</code>) i utwórz plik od nowa poleceniami z tego kroku. Potem zatrzymaj <code>adk web</code> (<kbd>Ctrl</kbd> + <kbd>C</kbd>), uruchom go jeszcze raz i kliknij <b>New session</b>.</li>
+<li><b>Błąd 404 albo „model not found”:</b> sprawdź, czy w <code>.env</code> jest <code>MODEL=gemini-3.5-flash</code>.</li>
+<li><b>Błąd 429 albo „RESOURCE_EXHAUSTED”:</b> darmowy klucz ma limit zapytań na minutę. Odczekaj minutę i spróbuj ponownie.</li>
 <li><b>Błąd uprawnień albo „API not enabled”:</b> wróć do kroku 4 i ponownie włącz usługi.</li>
 <li><b>Podgląd w przeglądarce nie działa:</b> porozmawiaj z agentem w terminalu poleceniem <code>adk run asystent_sesji</code>.</li>
 </ul></details>
@@ -368,8 +381,7 @@ from google.cloud import storage
 from google.adk.agents import Agent
 
 load_dotenv(os.path.join(os.path.dirname(__file__), &quot;.env&quot;))
-os.environ.setdefault(&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;, &quot;TRUE&quot;)  # Gemini przez Vertex AI, bez klucza API
-os.environ[&quot;GOOGLE_CLOUD_LOCATION&quot;] = &quot;global&quot;  # Gemini wołamy z regionu global, niezależnie od regionu Cloud Run
+os.environ[&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;] = &quot;FALSE&quot;  # Gemini przez klucz z Google AI Studio (GOOGLE_API_KEY w .env)
 MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
 BUCKET = os.getenv(&quot;MATERIALS_BUCKET&quot;, &quot;gdg-asystent-sesji-materialy&quot;)
 storage_client = storage.Client()
@@ -490,16 +502,12 @@ EOF</code></pre></div>
 </section><section class="step" id="krok-7" data-i="6" hidden><p class="stepno">Krok 7 z 10 · 15 min</p><h2>Deploy na Cloud Run</h2>
 <p>Twój agent działa w Cloud Shell. Teraz wdrożysz go do chmury, żeby miał własny adres URL.</p>
 <h3>Nadaj uprawnienia</h3>
-<p>Cloud Build i Cloud Run działają jako domyślne konto serwisowe projektu. To konto potrzebuje uprawnień do budowania kontenera i korzystania z Gemini:</p>
+<p>Cloud Build działa jako domyślne konto serwisowe projektu. To konto potrzebuje uprawnień do budowania kontenera:</p>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>export PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format=&quot;value(projectNumber)&quot;)
 
 gcloud projects add-iam-policy-binding $PROJECT_ID \
   --member=&quot;serviceAccount:${PROJECT_NUMBER}-compute@developer.gserviceaccount.com&quot; \
-  --role=&quot;roles/cloudbuild.builds.builder&quot;
-
-gcloud projects add-iam-policy-binding $PROJECT_ID \
-  --member=&quot;serviceAccount:${PROJECT_NUMBER}-compute@developer.gserviceaccount.com&quot; \
-  --role=&quot;roles/aiplatform.user&quot;</code></pre></div>
+  --role=&quot;roles/cloudbuild.builds.builder&quot;</code></pre></div>
 <h3>Wdróż agenta</h3>
 <p>Uruchom z folderu <code>~/warsztat-agenci</code>:</p>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>adk deploy cloud_run \
@@ -511,7 +519,7 @@ gcloud projects add-iam-policy-binding $PROJECT_ID \
 <ul>
 <li><code>--with_ui</code> wdraża agenta razem z tym samym interfejsem, którego używałeś lokalnie.</li>
 <li><code>europe-central2</code> to region w Warszawie.</li>
-<li>Zmienne z pliku <code>.env</code> (model, bucket z materiałami) ADK przekaże do Cloud Run sam. <code>GOOGLE_CLOUD_PROJECT</code> i <code>GOOGLE_CLOUD_LOCATION</code> nadpisze wartościami z <code>--project</code> i <code>--region</code>. Dlatego w <code>agent.py</code> ustawiamy region modelu na <code>global</code> wprost w kodzie.</li>
+<li>Zmienne z pliku <code>.env</code> (klucz API, model, bucket z materiałami) ADK przekaże do Cloud Run sam. Klucz trafi do zmiennych środowiskowych usługi. Na warsztacie to wystarczy, ale w produkcji trzyma się go w Secret Manager.</li>
 </ul>
 <p>W trakcie deployu terminal zada dwa pytania:</p>
 <ul>
@@ -554,8 +562,7 @@ from google.cloud import storage
 from google.adk.agents import Agent
 
 load_dotenv(os.path.join(os.path.dirname(__file__), &quot;.env&quot;))
-os.environ.setdefault(&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;, &quot;TRUE&quot;)  # Gemini przez Vertex AI, bez klucza API
-os.environ[&quot;GOOGLE_CLOUD_LOCATION&quot;] = &quot;global&quot;  # Gemini wołamy z regionu global, niezależnie od regionu Cloud Run
+os.environ[&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;] = &quot;FALSE&quot;  # Gemini przez klucz z Google AI Studio (GOOGLE_API_KEY w .env)
 MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
 BUCKET = os.getenv(&quot;MATERIALS_BUCKET&quot;, &quot;gdg-asystent-sesji-materialy&quot;)
 storage_client = storage.Client()
@@ -687,6 +694,7 @@ EOF</code></pre></div>
 <p>Usuń usługę i repozytorium z obrazem, żeby nikt nie korzystał z Twoich kredytów:</p>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>gcloud run services delete asystent-sesji --region=europe-central2 --quiet
 gcloud artifacts repositories delete cloud-run-source-deploy --location=europe-central2 --quiet</code></pre></div>
+<p>Jeśli nie planujesz dalej używać klucza Gemini API, usuń go w <a href="https://aistudio.google.com">aistudio.google.com</a>, w sekcji <b>API keys</b>.</p>
 <h3>Co zbudowałeś</h3>
 <ul>
 <li>agenta w Google ADK z instrukcją i modelem Gemini,</li>
