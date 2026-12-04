@@ -311,7 +311,8 @@ from dotenv import load_dotenv
 from google.adk.agents import Agent
 
 load_dotenv(os.path.join(os.path.dirname(__file__), &quot;.env&quot;))
-os.environ[&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;] = &quot;FALSE&quot;  # Gemini przez klucz z Google AI Studio (GOOGLE_API_KEY w .env)
+os.environ[&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;] = &quot;FALSE&quot;  # Gemini przez klucz z Google AI Studio (GOOGLE_API_KEY w .env),
+os.environ[&quot;GOOGLE_GENAI_USE_ENTERPRISE&quot;] = &quot;FALSE&quot;  # a nie przez Vertex AI (Cloud Run ustawia to domyślnie)
 MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
 
 root_agent = Agent(
@@ -384,7 +385,8 @@ from google.cloud import storage
 from google.adk.agents import Agent
 
 load_dotenv(os.path.join(os.path.dirname(__file__), &quot;.env&quot;))
-os.environ[&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;] = &quot;FALSE&quot;  # Gemini przez klucz z Google AI Studio (GOOGLE_API_KEY w .env)
+os.environ[&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;] = &quot;FALSE&quot;  # Gemini przez klucz z Google AI Studio (GOOGLE_API_KEY w .env),
+os.environ[&quot;GOOGLE_GENAI_USE_ENTERPRISE&quot;] = &quot;FALSE&quot;  # a nie przez Vertex AI (Cloud Run ustawia to domyślnie)
 MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
 BUCKET = os.getenv(&quot;MATERIALS_BUCKET&quot;, &quot;gdg-asystent-sesji-materialy&quot;)
 storage_client = storage.Client()
@@ -493,14 +495,7 @@ EOF</code></pre></div>
 <p>Teraz poproś o coś, czego nie ma w kalendarzu:</p>
 <div class="prompts"><span>Zrób mi podsumowanie z baz danych.</span><span>Zrób mi test z 5 pytań z sieci komputerowych.</span><span>Wytłumacz mi programowanie dynamiczne na przykładzie z notatek.</span></div>
 <p>W zdarzeniach zobaczysz, że agent najpierw wywołuje <code>list_materials</code>, żeby znaleźć pliki, a potem <code>read_material</code>, żeby je przeczytać. Nikt mu nie podał ścieżek plików: sam je znalazł.</p>
-<h3>Poeksperymentuj</h3>
-<div class="prompts"><span>Nie uczę się w weekendy, popraw plan.</span><span>Który egzamin jest najbardziej zagrożony?</span><span>Co jest w notatkach o fizyce kwantowej?</span></div>
-<p>Ostatnie pytanie sprawdza, czy agent przyzna, że takich materiałów nie ma, zamiast coś wymyślić.</p>
-<ul>
-<li>Agent pamięta wcześniejszą rozmowę, bo ADK przechowuje <b>sesję</b>. Kliknij <b>New session</b>, żeby zacząć od zera.</li>
-<li><b>Zadanie:</b> wpisz w <code>get_exam_schedule()</code> swoje prawdziwe egzaminy (w Cloud Shell możesz kliknąć <b>Open Editor</b>, żeby edytować plik). Zrestartuj <code>adk web</code> i sprawdź plan.</li>
-<li><b>Eksperyment:</b> zmień docstring <code>get_today</code> na coś niejasnego, np. <code>"""Funkcja pomocnicza."""</code>. Czy agent nadal po nią sięga?</li>
-</ul>
+<p>Agent pamięta wcześniejsze wiadomości z rozmowy, bo ADK przechowuje <b>sesję</b>. Możesz więc dopytywać, np. „Nie uczę się w weekendy, popraw plan”. Kliknij <b>New session</b>, żeby zacząć od zera.</p>
 <p>Na koniec zatrzymaj serwer (<kbd>Ctrl</kbd> + <kbd>C</kbd>).</p>
 </section><section class="step" id="krok-7" data-i="6" hidden><p class="stepno">Krok 7 z 10 · 15 min</p><h2>Deploy na Cloud Run</h2>
 <p>Twój agent działa w Cloud Shell. Teraz wdrożysz go do chmury, żeby miał własny adres URL.</p>
@@ -522,7 +517,7 @@ gcloud projects add-iam-policy-binding $PROJECT_ID \
 <ul>
 <li><code>--with_ui</code> wdraża agenta razem z tym samym interfejsem, którego używałeś lokalnie.</li>
 <li><code>europe-central2</code> to region w Warszawie.</li>
-<li>Zmienne z pliku <code>.env</code> (klucz API, model, bucket z materiałami) ADK przekaże do Cloud Run sam. Klucz trafi do zmiennych środowiskowych usługi. Na warsztacie to wystarczy, ale w produkcji trzyma się go w Secret Manager.</li>
+<li>ADK sam ustawia w usłudze projekt i region. Klucz Gemini dodasz w osobnym kroku, zaraz po deployu.</li>
 </ul>
 <p>W trakcie deployu terminal zada dwa pytania:</p>
 <ul>
@@ -536,12 +531,21 @@ gcloud projects add-iam-policy-binding $PROJECT_ID \
   <div><b>Artifact Registry</b><span>przechowuje obraz</span></div>
   <div><b>Cloud Run</b><span>uruchamia usługę z adresem URL</span></div>
 </div>
-<p>Deploy trwa kilka minut. Gdy się skończy, terminal wypisze <b>Service URL</b>. Otwórz go, wybierz agenta i sprawdź, czy działa tak samo jak lokalnie. Teraz możesz wysłać link znajomym.</p>
+<p>Deploy trwa kilka minut. Gdy się skończy, terminal wypisze <b>Service URL</b>. Zanim go otworzysz, zrób jeszcze jeden krok.</p>
+<h3>Dodaj klucz Gemini do usługi</h3>
+<p>Cloud Run domyślnie kieruje agenta do Vertex AI. To polecenie wyłącza to ustawienie i przekazuje usłudze Twój klucz z pliku <code>.env</code>:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>gcloud run services update asystent-sesji \
+  --region=europe-central2 \
+  --remove-env-vars GOOGLE_GENAI_USE_ENTERPRISE \
+  --update-env-vars GOOGLE_API_KEY=$(grep &#x27;^GOOGLE_API_KEY=&#x27; asystent_sesji/.env | cut -d= -f2-)</code></pre></div>
+<p>Po około minucie otwórz <b>Service URL</b>, wybierz agenta i sprawdź, czy działa tak samo jak lokalnie. Teraz możesz wysłać link znajomym.</p>
+<p>Klucz trafia do zmiennych środowiskowych usługi. Na warsztacie to wystarczy, ale w produkcji trzyma się go w <b>Secret Manager</b>.</p>
 <div class="note warn"><strong>Uwaga</strong><div>Link jest publiczny: każdy, kto go ma, korzysta z Gemini na Twoim projekcie i z Twoich kredytów. Po warsztacie usuń usługę (krok 10).</div></div>
 <details><summary>Coś nie działa?</summary>
 <ul>
 <li><b>Błąd uprawnień podczas budowania:</b> upewnij się, że oba polecenia <code>add-iam-policy-binding</code> się wykonały, i spróbuj ponownie.</li>
-<li><b>Strona działa, ale agent zwraca błąd:</b> w konsoli wejdź w <b>Cloud Run → asystent-sesji → Logs</b> i poszukaj komunikatu o błędzie.</li>
+<li><b>Agent zwraca błąd 403 z <code>aiplatform</code> albo „No API key”:</b> usługa nie ma klucza albo nadal używa Vertex AI. Uruchom ponownie polecenie z sekcji „Dodaj klucz Gemini do usługi”.</li>
+<li><b>Strona działa, ale agent zwraca inny błąd:</b> w konsoli wejdź w <b>Cloud Run → asystent-sesji → Logs</b> i poszukaj komunikatu o błędzie.</li>
 <li><b>Błąd <code>No module named google.cloud.storage</code> w logach:</b> sprawdź, czy istnieje plik <code>asystent_sesji/requirements.txt</code> z krokiem 6, i wdróż ponownie.</li>
 <li><b>Pusta zmienna <code>PROJECT_ID</code>:</b> wykonaj ponownie <code>export PROJECT_ID=$(gcloud config get-value project)</code>.</li>
 </ul></details>
@@ -565,7 +569,8 @@ from google.cloud import storage
 from google.adk.agents import Agent
 
 load_dotenv(os.path.join(os.path.dirname(__file__), &quot;.env&quot;))
-os.environ[&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;] = &quot;FALSE&quot;  # Gemini przez klucz z Google AI Studio (GOOGLE_API_KEY w .env)
+os.environ[&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;] = &quot;FALSE&quot;  # Gemini przez klucz z Google AI Studio (GOOGLE_API_KEY w .env),
+os.environ[&quot;GOOGLE_GENAI_USE_ENTERPRISE&quot;] = &quot;FALSE&quot;  # a nie przez Vertex AI (Cloud Run ustawia to domyślnie)
 MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
 BUCKET = os.getenv(&quot;MATERIALS_BUCKET&quot;, &quot;gdg-asystent-sesji-materialy&quot;)
 storage_client = storage.Client()
@@ -680,18 +685,18 @@ EOF</code></pre></div>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>adk web --port 8080 --allow_origins &quot;regex:https://.*\.cloudshell\.dev&quot;</code></pre></div>
 <div class="prompts"><span>Ułóż mi plan na sesję, mam 4 godziny dziennie.</span><span>Zrób mi test z algorytmów.</span><span>Streść mi notatki z angielskiego.</span></div>
 <p>W panelu zdarzeń zobaczysz <code>transfer_to_agent</code>: koordynator przekazuje rozmowę planiście albo korepetytorowi, a ten wywołuje swoje narzędzia.</p>
-<div class="note tip"><strong>Wskazówka</strong><div>Chcesz mieć tę wersję w chmurze? Uruchom ponownie komendę deploy z kroku 7. Cloud Run podmieni usługę na nową wersję.</div></div>
+<div class="note tip"><strong>Wskazówka</strong><div>Chcesz mieć tę wersję w chmurze? Uruchom ponownie komendę deploy z kroku 7, a po niej polecenie dodające klucz Gemini. Cloud Run podmieni usługę na nową wersję.</div></div>
 </section><section class="step" id="krok-9" data-i="8" hidden><p class="stepno">Krok 9 z 10 · 5 min</p><h2>Challenge</h2>
-<p>Wybierz jedno zadanie i rozbuduj swojego agenta. Najciekawsze wyniki pokażemy na koniec.</p>
+<p>Wybierz jedno zadanie i rozbuduj swojego agenta. Wszystkie zmiany robisz w pliku <code>asystent_sesji/agent.py</code> (w Cloud Shell kliknij <b>Open Editor</b>, żeby edytować go jak w zwykłym edytorze). Po każdej zmianie zrestartuj <code>adk web</code> i kliknij <b>New session</b>.</p>
 <ul class="cards">
-<li><b>Dni wolne.</b> Dodaj narzędzie <code>get_busy_days()</code>, które zwraca dni, w które nie możesz się uczyć, i każ agentowi je uwzględnić.</li>
-<li><b>Osobowość.</b> Zmień instrukcję: niech agent będzie surowym trenerem albo wyluzowanym starszym kolegą z roku.</li>
-<li><b>Licznik godzin.</b> Dodaj narzędzie, które sumuje godziny nauki na każdy przedmiot, i poproś agenta o podsumowanie.</li>
-<li><b>Trzeci specjalista.</b> Dodaj do <code>sub_agents</code> agenta „fiszki”, który z materiałów robi 10 fiszek pytanie–odpowiedź.</li>
-<li><b>Quiz na żywo.</b> Zmień instrukcję korepetytora tak, żeby zadawał pytania po jednym, czekał na odpowiedź i ją oceniał.</li>
-<li><b>Własne notatki.</b> Utwórz własny bucket, wrzuć do niego swoje notatki (<code>gcloud storage cp</code>) i ustaw jego nazwę w <code>MATERIALS_BUCKET</code> w pliku <code>.env</code>.</li>
+<li><b>Twoje egzaminy.</b> W funkcji <code>get_exam_schedule()</code> zamień przykładowe egzaminy na swoje prawdziwe: przedmioty, daty i trudność. Poproś agenta o plan na Twoją sesję.</li>
+<li><b>Inny styl.</b> Zmień instrukcję agenta tak, żeby odpowiadał innym stylem, np. bardziej młodzieżowo, jak starszy kolega z roku, albo jak surowy trener. Sprawdź, jak zmienia się ton planu i podsumowań.</li>
+<li><b>Quiz na żywo.</b> Dopisz do instrukcji, że przy teście agent ma zadawać pytania po jednym, czekać na Twoją odpowiedź, oceniać ją i dopiero potem zadawać kolejne.</li>
+<li><b>Własne notatki.</b> Utwórz swój bucket, wgraj do niego własne notatki w plikach <code>.md</code> i podłącz go do agenta:
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>gcloud storage buckets create gs://$PROJECT_ID-notatki --location=europe-central2
+gcloud storage cp moje-notatki.md gs://$PROJECT_ID-notatki/moj-przedmiot/</code></pre></div>
+Potem w pliku <code>.env</code> zmień <code>MATERIALS_BUCKET</code> na <code>TWOJE_PROJECT_ID-notatki</code>. Plik z notatkami możesz utworzyć w Cloud Shell Editor albo wgrać z komputera (menu ⋮ → <b>Upload</b> w Cloud Shell).</li>
 </ul>
-<div class="note tip"><strong>Wskazówka</strong><div>Możesz poprosić asystenta AI do kodowania (np. Antigravity albo Gemini w Cloud Shell Editor) o napisanie nowego narzędzia. Sprawdź potem w zakładce Events, czy agent rzeczywiście go używa.</div></div>
 </section><section class="step" id="krok-10" data-i="9" hidden><p class="stepno">Krok 10 z 10 · 5 min</p><h2>Sprzątanie i co dalej</h2>
 <h3>Posprzątaj po warsztacie</h3>
 <p>Usuń usługę i repozytorium z obrazem, żeby nikt nie korzystał z Twoich kredytów:</p>
