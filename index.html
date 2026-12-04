@@ -129,13 +129,13 @@ table{font-size:14px}
 <header><div class="in">
   <div><h1>Zbuduj agenta AI, który ułoży Ci plan na sesję</h1>
   <p>Warsztat GDG · Google ADK + Gemini + Cloud Run · prowadząca: Ilona Pietras, Google Developer Expert (Cloud &amp; AI)</p></div>
-  <div class="meta"><b>90 min</b>9 kroków</div>
+  <div class="meta"><b>90 min</b>10 kroków</div>
 </div></header>
 <div class="bar"><i id="prog"></i></div>
 <div class="wrap">
-  <nav aria-label="Kroki codelabu"><div class="list" id="nav"><a href="#krok-1" data-i="0"><span class="n">1</span><span class="t">Wprowadzenie</span><span class="m">5 min</span></a><a href="#krok-2" data-i="1"><span class="n">2</span><span class="t">Jak działa agent</span><span class="m">5 min</span></a><a href="#krok-3" data-i="2"><span class="n">3</span><span class="t">Przygotowanie środowiska</span><span class="m">10 min</span></a><a href="#krok-4" data-i="3"><span class="n">4</span><span class="t">Twój pierwszy agent</span><span class="m">10 min</span></a><a href="#krok-5" data-i="4"><span class="n">5</span><span class="t">Narzędzia i materiały z Cloud Storage</span><span class="m">25 min</span></a><a href="#krok-6" data-i="5"><span class="n">6</span><span class="t">Deploy na Cloud Run</span><span class="m">15 min</span></a><a href="#krok-7" data-i="6"><span class="n">7</span><span class="t">Bonus: zespół agentów</span><span class="m">10 min</span></a><a href="#krok-8" data-i="7"><span class="n">8</span><span class="t">Challenge</span><span class="m">5 min</span></a><a href="#krok-9" data-i="8"><span class="n">9</span><span class="t">Sprzątanie i co dalej</span><span class="m">5 min</span></a></div></nav>
+  <nav aria-label="Kroki codelabu"><div class="list" id="nav"><a href="#krok-1" data-i="0"><span class="n">1</span><span class="t">Wprowadzenie</span><span class="m">5 min</span></a><a href="#krok-2" data-i="1"><span class="n">2</span><span class="t">Jak działa agent</span><span class="m">5 min</span></a><a href="#krok-3" data-i="2"><span class="n">3</span><span class="t">Konto, kredyty i projekt w Google Cloud</span><span class="m">10 min</span></a><a href="#krok-4" data-i="3"><span class="n">4</span><span class="t">Przygotowanie środowiska</span><span class="m">5 min</span></a><a href="#krok-5" data-i="4"><span class="n">5</span><span class="t">Twój pierwszy agent</span><span class="m">10 min</span></a><a href="#krok-6" data-i="5"><span class="n">6</span><span class="t">Narzędzia i materiały z Cloud Storage</span><span class="m">20 min</span></a><a href="#krok-7" data-i="6"><span class="n">7</span><span class="t">Deploy na Cloud Run</span><span class="m">15 min</span></a><a href="#krok-8" data-i="7"><span class="n">8</span><span class="t">Bonus: zespół agentów</span><span class="m">10 min</span></a><a href="#krok-9" data-i="8"><span class="n">9</span><span class="t">Challenge</span><span class="m">5 min</span></a><a href="#krok-10" data-i="9"><span class="n">10</span><span class="t">Sprzątanie i co dalej</span><span class="m">5 min</span></a></div></nav>
   <main>
-    <section class="step" id="krok-1" data-i="0" hidden><p class="stepno">Krok 1 z 9 · 5 min</p><h2>Wprowadzenie</h2>
+    <section class="step" id="krok-1" data-i="0" hidden><p class="stepno">Krok 1 z 10 · 5 min</p><h2>Wprowadzenie</h2>
 <p class="lead">W tym codelabie zbudujesz własnego agenta AI: <b>asystenta sesji</b>. Agent sprawdza Twoje egzaminy, liczy, ile zostało czasu, i układa plan nauki. Czyta też notatki z <b>Cloud Storage</b> i robi z nich podsumowania oraz testy. Na koniec wdrożysz go w Google Cloud i dostaniesz link do działającej aplikacji, który możesz wysłać znajomym.</p>
 <div class="chat" aria-label="Przykład działania gotowego agenta">
   <div class="msg user">Ułóż mi plan nauki do sesji, mam 3 godziny dziennie.</div>
@@ -161,11 +161,11 @@ table{font-size:14px}
 <h3>Czego potrzebujesz</h3>
 <ul>
 <li>laptopa z przeglądarką (najlepiej Chrome),</li>
-<li>konta Google i projektu Google Cloud z kredytami (dostajesz je na warsztacie),</li>
+<li>prywatnego konta Gmail (kredyty na Google Cloud dostaniesz od prowadzącej, projekt utworzysz w kroku 3),</li>
 <li>podstaw Pythona: funkcje, słowniki, listy.</li>
 </ul>
 <div class="note tip"><strong>Wskazówka</strong><div>Niczego nie instalujesz na swoim komputerze. Cała praca odbywa się w <b>Cloud Shell</b>, czyli terminalu w przeglądarce, który Google Cloud daje za darmo.</div></div>
-</section><section class="step" id="krok-2" data-i="1" hidden><p class="stepno">Krok 2 z 9 · 5 min</p><h2>Jak działa agent</h2>
+</section><section class="step" id="krok-2" data-i="1" hidden><p class="stepno">Krok 2 z 10 · 5 min</p><h2>Jak działa agent</h2>
 <p>Sam model językowy tylko generuje tekst. Nie zna dzisiejszej daty, nie widzi Twojego planu zajęć i nie może niczego sprawdzić. <b>Agent</b> to model, który dostaje instrukcję i <b>narzędzia</b>, a do tego działa w pętli:</p>
 <div class="flow" aria-label="Pętla działania agenta">
   <div class="node"><small>Ty</small><b>„Ułóż mi plan”</b></div>
@@ -194,14 +194,55 @@ table{font-size:14px}
 <tr><td>Cloud Storage</td><td>Magazyn plików w Google Cloud. Pliki leżą w <i>bucketach</i>. Tu trzymamy notatki do nauki.</td></tr>
 <tr><td>Cloud Run</td><td>Usługa, która uruchamia kontener w chmurze i daje mu publiczny adres URL.</td></tr>
 </tbody></table></div>
-</section><section class="step" id="krok-3" data-i="2" hidden><p class="stepno">Krok 3 z 9 · 10 min</p><h2>Przygotowanie środowiska</h2>
+</section><section class="step" id="krok-3" data-i="2" hidden><p class="stepno">Krok 3 z 10 · 10 min</p><h2>Konto, kredyty i projekt w Google Cloud</h2>
+<p>Jeśli pierwszy raz korzystasz z Google Cloud, zacznij tutaj. Odbierzesz kredyty, za które zapłacisz za wszystko na warsztacie, i utworzysz własny <b>projekt</b>, czyli „folder” w chmurze, w którym będą działać Twój agent i usługi.</p>
+<div class="note tip"><strong>Wskazówka</strong><div>Najlepiej zrób ten krok przed warsztatem. Na zajęciach zostanie więcej czasu na budowanie agenta.</div></div>
+<h3>Odbierz kredyty</h3>
+<ol>
+<li>Otwórz link do kredytów, który dostaniesz od prowadzącej.</li>
+<li>Zaloguj się <b>prywatnym kontem Gmail</b>. Konta uczelniane i firmowe często mają zablokowany dostęp do Google Cloud.</li>
+<li>Kliknij przycisk odbioru kredytów (<i>Claim credits</i>).</li>
+<li>Jeśli pojawi się formularz profilu Google Developer Program, wypełnij go.</li>
+<li>Potwierdź, że nie jesteś botem: zeskanuj telefonem wyświetlony kod QR.</li>
+<li>Po weryfikacji zobaczysz ekran z potwierdzeniem.</li>
+</ol>
+<p>Odebranie kredytów automatycznie tworzy <b>konto rozliczeniowe</b> (billing account), z którego projekt będzie pobierał środki. Nie podajesz karty płatniczej.</p>
+<details><summary>Jak sprawdzić, ile mam kredytów?</summary>
+<ol>
+<li>Wejdź na <a href="https://console.cloud.google.com/billing">console.cloud.google.com/billing</a>.</li>
+<li>Wybierz nowe konto rozliczeniowe z listy.</li>
+<li>W menu po lewej kliknij <b>Credits</b>. Zobaczysz saldo i datę wygaśnięcia kredytów.</li>
+</ol></details>
+<h3>Utwórz projekt</h3>
+<ol>
+<li>Wejdź na <a href="https://console.cloud.google.com">console.cloud.google.com</a>.</li>
+<li>Otwórz menu nawigacji (☰), przejdź do <b>IAM &amp; Admin</b> (po polsku <i>Uprawnienia i administracja</i>) i kliknij <b>Create project</b>.</li>
+<li>Wypełnij formularz:
+<ul>
+<li><b>Project name:</b> np. <code>asystent-sesji</code>. Pod nazwą zobaczysz <b>Project ID</b>. Zapisz je, bo będzie potrzebne w kolejnych krokach.</li>
+<li><b>Billing account:</b> wybierz konto z kredytami. Jeśli masz tylko jedno konto, tego pola nie będzie, bo konto podłączy się samo.</li>
+<li><b>Location:</b> zostaw <b>No organization</b>.</li>
+</ul></li>
+<li>Kliknij <b>Create</b> i poczekaj kilkanaście sekund.</li>
+<li>Kliknij dzwonek powiadomień w prawym górnym rogu i wybierz <b>Select project</b>.</li>
+<li>Sprawdź, czy nazwa Twojego projektu widnieje u góry konsoli, w selektorze projektów. Jeśli nie, kliknij selektor i wybierz projekt z listy.</li>
+</ol>
+<div class="note tip"><strong>Uwaga</strong><div>Konsola może być po polsku albo po angielsku, zależnie od ustawień konta. Nazwy przycisków się różnią, ale ich położenie jest takie samo.</div></div>
 <h3>Otwórz Cloud Shell</h3>
 <ol>
-<li>Wejdź na <a href="https://console.cloud.google.com">console.cloud.google.com</a> i u góry wybierz projekt z kredytami.</li>
-<li>W prawym górnym rogu kliknij ikonę terminala <b>Activate Cloud Shell</b>. Na dole otworzy się terminal.</li>
+<li>W prawym górnym rogu konsoli kliknij ikonę terminala <b>Activate Cloud Shell</b>. Na dole ekranu otworzy się terminal.</li>
+<li>Jeśli pojawi się okno z prośbą o autoryzację, kliknij <b>Authorize</b>.</li>
 </ol>
+<p>Cloud Shell to darmowa maszyna w chmurze z gotowym terminalem, Pythonem i narzędziem <code>gcloud</code>. Tu wykonasz wszystkie kolejne polecenia.</p>
+<details><summary>Coś nie działa?</summary>
+<ul>
+<li><b>Przy włączaniu usług w kolejnym kroku pojawia się błąd o płatnościach (billing):</b> projekt nie ma podłączonego konta z kredytami. Wejdź w ☰ → <b>Billing</b>, kliknij <b>Link a billing account</b> i wybierz konto z kredytami.</li>
+<li><b>Nie widzisz przycisku odbioru kredytów:</b> upewnij się, że jesteś zalogowany prywatnym kontem Gmail, a nie uczelnianym. Możesz otworzyć link w oknie incognito.</li>
+</ul></details>
+</section><section class="step" id="krok-4" data-i="3" hidden><p class="stepno">Krok 4 z 10 · 5 min</p><h2>Przygotowanie środowiska</h2>
+<p>Wszystkie polecenia wklejasz do Cloud Shell, który otworzyłeś w poprzednim kroku. Przycisk <b>Kopiuj</b> przy każdym bloku kodu kopiuje całość.</p>
 <h3>Ustaw projekt</h3>
-<p>Wpisz ID swojego projektu (znajdziesz je na stronie głównej konsoli, w karcie <i>Project info</i>):</p>
+<p>Wpisz ID swojego projektu, które zapisałeś przy jego tworzeniu (znajdziesz je też na stronie głównej konsoli, w karcie <i>Project info</i>):</p>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>gcloud config set project TWOJE_PROJECT_ID</code></pre></div>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>export PROJECT_ID=$(gcloud config get-value project)
 echo $PROJECT_ID</code></pre></div>
@@ -223,14 +264,14 @@ pip install google-adk python-dotenv google-cloud-storage</code></pre></div>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>adk --version</code></pre></div>
 <div class="note warn"><strong>Uwaga</strong><div>Cloud Shell wyłącza się po chwili bezczynności. Jeśli tak się stanie, po ponownym otwarciu wklej:<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>cd ~/warsztat-agenci &amp;&amp; source .venv/bin/activate
 export PROJECT_ID=$(gcloud config get-value project)</code></pre></div></div></div>
-</section><section class="step" id="krok-4" data-i="3" hidden><p class="stepno">Krok 4 z 9 · 10 min</p><h2>Twój pierwszy agent</h2>
+</section><section class="step" id="krok-5" data-i="4" hidden><p class="stepno">Krok 5 z 10 · 10 min</p><h2>Twój pierwszy agent</h2>
 <h3>Struktura projektu</h3>
 <p>Agent w ADK to zwykły folder z kodem w Pythonie. ADK szuka w pliku <code>agent.py</code> zmiennej <code>root_agent</code>, czyli głównego agenta.</p>
 <div class="code"><div class="code-h"><span>struktura</span><button class="copy" type="button">Kopiuj</button></div><pre><code>warsztat-agenci/
 └── asystent_sesji/
     ├── __init__.py
     ├── agent.py
-    ├── requirements.txt   (dodasz w kroku 5)
+    ├── requirements.txt   (dodasz w kroku 6)
     └── .env</code></pre></div>
 <h3>Utwórz pliki konfiguracyjne</h3>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>mkdir -p asystent_sesji
@@ -244,7 +285,7 @@ MODEL=gemini-3.5-flash
 MATERIALS_BUCKET=gdg-asystent-sesji-materialy
 EOF
 cat asystent_sesji/.env</code></pre></div>
-<p><code>GOOGLE_GENAI_USE_VERTEXAI=TRUE</code> oznacza, że Gemini działa przez Vertex AI w Twoim projekcie i korzysta z kredytów. Nie potrzebujesz klucza API. Sprawdź, czy w linii <code>GOOGLE_CLOUD_PROJECT</code> jest ID Twojego projektu. <code>MATERIALS_BUCKET</code> to bucket z notatkami do nauki, którego użyjesz w kroku 5.</p>
+<p><code>GOOGLE_GENAI_USE_VERTEXAI=TRUE</code> oznacza, że Gemini działa przez Vertex AI w Twoim projekcie i korzysta z kredytów. Nie potrzebujesz klucza API. Sprawdź, czy w linii <code>GOOGLE_CLOUD_PROJECT</code> jest ID Twojego projektu. <code>MATERIALS_BUCKET</code> to bucket z notatkami do nauki, którego użyjesz w kroku 6.</p>
 <h3>Napisz agenta</h3>
 <p>Wklej całość do terminala. Polecenie utworzy plik <code>agent.py</code>:</p>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>cat &gt; asystent_sesji/agent.py &lt;&lt; &#x27;EOF&#x27;
@@ -253,6 +294,7 @@ from dotenv import load_dotenv
 from google.adk.agents import Agent
 
 load_dotenv()
+os.environ[&quot;GOOGLE_CLOUD_LOCATION&quot;] = &quot;global&quot;  # Gemini wołamy z regionu global, niezależnie od regionu Cloud Run
 MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
 
 root_agent = Agent(
@@ -275,8 +317,9 @@ EOF</code></pre></div>
 <tr><td><code>instruction</code></td><td>Najważniejsza część: rola, zadanie i zasady agenta.</td></tr>
 </tbody></table></div>
 <h3>Uruchom interfejs deweloperski</h3>
-<p>Uruchom polecenie w folderze <code>warsztat-agenci</code>, a nie w folderze agenta:</p>
-<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>adk web --port 8080</code></pre></div>
+<p>Uruchom polecenie w folderze <code>warsztat-agenci</code>, a nie w folderze agenta. Parametr <code>--allow_origins</code> pozwala otworzyć interfejs przez Web Preview w Cloud Shell:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>cd ~/warsztat-agenci</code></pre></div>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>adk web --port 8080 --allow_origins &quot;regex:https://.*\.cloudshell\.dev&quot;</code></pre></div>
 <ol>
 <li>W pasku Cloud Shell kliknij <b>Web preview</b> (ikona oka), a potem <b>Preview on port 8080</b>.</li>
 <li>W nowej karcie, w lewym górnym rogu, wybierz agenta <b>asystent_sesji</b>.</li>
@@ -288,12 +331,13 @@ EOF</code></pre></div>
 <details><summary>Coś nie działa?</summary>
 <ul>
 <li><b>Agenta nie ma na liście:</b> uruchom <code>adk web</code> z folderu <code>~/warsztat-agenci</code>.</li>
-<li><b>Port jest zajęty:</b> użyj <code>adk web --port 8081</code> i otwórz podgląd na porcie 8081.</li>
+<li><b>Strona się otwiera, ale jest pusta, a w terminalu widać <code>403 Forbidden</code>:</b> uruchom <code>adk web</code> z parametrem <code>--allow_origins</code> dokładnie jak wyżej. Bez niego ADK blokuje zapytania z Web Preview.</li>
+<li><b>Port jest zajęty:</b> zamień w poleceniu <code>8080</code> na <code>8081</code> i otwórz podgląd na porcie 8081.</li>
 <li><b>Błąd 404 albo „model not found”:</b> sprawdź, czy w <code>.env</code> jest <code>GOOGLE_CLOUD_LOCATION=global</code>.</li>
-<li><b>Błąd uprawnień albo „API not enabled”:</b> wróć do kroku 3 i ponownie włącz usługi.</li>
+<li><b>Błąd uprawnień albo „API not enabled”:</b> wróć do kroku 4 i ponownie włącz usługi.</li>
 <li><b>Podgląd w przeglądarce nie działa:</b> porozmawiaj z agentem w terminalu poleceniem <code>adk run asystent_sesji</code>.</li>
 </ul></details>
-</section><section class="step" id="krok-5" data-i="4" hidden><p class="stepno">Krok 5 z 9 · 25 min</p><h2>Narzędzia i materiały z Cloud Storage</h2>
+</section><section class="step" id="krok-6" data-i="5" hidden><p class="stepno">Krok 6 z 10 · 20 min</p><h2>Narzędzia i materiały z Cloud Storage</h2>
 <p>Narzędzie to <b>zwykła funkcja w Pythonie</b>. ADK czyta jej nazwę, typy i <b>docstring</b>, a potem przekazuje ten opis modelowi. Na tej podstawie model sam decyduje, kiedy funkcję wywołać.</p>
 <div class="note tip"><strong>Ważne</strong><div>Docstring nie jest tu komentarzem dla programisty. To instrukcja dla modelu, która mówi mu, do czego służy narzędzie. Im lepiej go opiszesz, tym lepiej agent go używa.</div></div>
 <h3>Zobacz materiały do nauki</h3>
@@ -320,6 +364,7 @@ from google.cloud import storage
 from google.adk.agents import Agent
 
 load_dotenv()
+os.environ[&quot;GOOGLE_CLOUD_LOCATION&quot;] = &quot;global&quot;  # Gemini wołamy z regionu global, niezależnie od regionu Cloud Run
 MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
 BUCKET = os.getenv(&quot;MATERIALS_BUCKET&quot;, &quot;gdg-asystent-sesji-materialy&quot;)
 storage_client = storage.Client()
@@ -411,10 +456,10 @@ Odpowiadaj po polsku, krótko i konkretnie.&quot;&quot;&quot;,
 )
 EOF</code></pre></div>
 <p>Zwróć uwagę na ostatnią linię agenta: <code>tools=[get_today, get_exam_schedule, list_materials, read_material]</code>. Tak przekazujesz agentowi narzędzia.</p>
-<p>Agent korzysta teraz z dodatkowej biblioteki. Zapisz ją w <code>requirements.txt</code>, żeby trafiła też do kontenera przy deployu (krok 6):</p>
+<p>Agent korzysta teraz z dodatkowej biblioteki. Zapisz ją w <code>requirements.txt</code>, żeby trafiła też do kontenera przy deployu (krok 7):</p>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>echo &quot;google-cloud-storage&quot; &gt; asystent_sesji/requirements.txt</code></pre></div>
 <h3>Przetestuj</h3>
-<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>adk web --port 8080</code></pre></div>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>adk web --port 8080 --allow_origins &quot;regex:https://.*\.cloudshell\.dev&quot;</code></pre></div>
 <p>Odśwież kartę z podglądem i napisz:</p>
 <div class="prompts"><span>Ułóż mi plan nauki do sesji, mam 3 godziny dziennie.</span></div>
 <h3>Zajrzyj pod maskę</h3>
@@ -437,7 +482,7 @@ EOF</code></pre></div>
 <li><b>Eksperyment:</b> zmień docstring <code>get_today</code> na coś niejasnego, np. <code>"""Funkcja pomocnicza."""</code>. Czy agent nadal po nią sięga?</li>
 </ul>
 <p>Na koniec zatrzymaj serwer (<kbd>Ctrl</kbd> + <kbd>C</kbd>).</p>
-</section><section class="step" id="krok-6" data-i="5" hidden><p class="stepno">Krok 6 z 9 · 15 min</p><h2>Deploy na Cloud Run</h2>
+</section><section class="step" id="krok-7" data-i="6" hidden><p class="stepno">Krok 7 z 10 · 15 min</p><h2>Deploy na Cloud Run</h2>
 <p>Twój agent działa w Cloud Shell. Teraz wdrożysz go do chmury, żeby miał własny adres URL.</p>
 <h3>Nadaj uprawnienia</h3>
 <p>Cloud Build i Cloud Run działają jako domyślne konto serwisowe projektu. To konto potrzebuje uprawnień do budowania kontenera i korzystania z Gemini:</p>
@@ -457,13 +502,11 @@ gcloud projects add-iam-policy-binding $PROJECT_ID \
   --region=europe-central2 \
   --service_name=asystent-sesji \
   --with_ui \
-  ./asystent_sesji \
-  -- \
-  --set-env-vars GOOGLE_GENAI_USE_VERTEXAI=TRUE,GOOGLE_CLOUD_PROJECT=$PROJECT_ID,GOOGLE_CLOUD_LOCATION=global,MODEL=gemini-3.5-flash,MATERIALS_BUCKET=gdg-asystent-sesji-materialy</code></pre></div>
+  ./asystent_sesji</code></pre></div>
 <ul>
 <li><code>--with_ui</code> wdraża agenta razem z tym samym interfejsem, którego używałeś lokalnie.</li>
 <li><code>europe-central2</code> to region w Warszawie.</li>
-<li>Po <code>--</code> są parametry przekazywane do Cloud Run, tu zmienne środowiskowe.</li>
+<li>Zmienne z pliku <code>.env</code> (model, bucket z materiałami) ADK przekaże do Cloud Run sam. <code>GOOGLE_CLOUD_PROJECT</code> i <code>GOOGLE_CLOUD_LOCATION</code> nadpisze wartościami z <code>--project</code> i <code>--region</code>. Dlatego w <code>agent.py</code> ustawiamy region modelu na <code>global</code> wprost w kodzie.</li>
 </ul>
 <p>W trakcie deployu terminal zada dwa pytania:</p>
 <ul>
@@ -478,15 +521,15 @@ gcloud projects add-iam-policy-binding $PROJECT_ID \
   <div><b>Cloud Run</b><span>uruchamia usługę z adresem URL</span></div>
 </div>
 <p>Deploy trwa kilka minut. Gdy się skończy, terminal wypisze <b>Service URL</b>. Otwórz go, wybierz agenta i sprawdź, czy działa tak samo jak lokalnie. Teraz możesz wysłać link znajomym.</p>
-<div class="note warn"><strong>Uwaga</strong><div>Link jest publiczny: każdy, kto go ma, korzysta z Gemini na Twoim projekcie i z Twoich kredytów. Po warsztacie usuń usługę (krok 9).</div></div>
+<div class="note warn"><strong>Uwaga</strong><div>Link jest publiczny: każdy, kto go ma, korzysta z Gemini na Twoim projekcie i z Twoich kredytów. Po warsztacie usuń usługę (krok 10).</div></div>
 <details><summary>Coś nie działa?</summary>
 <ul>
 <li><b>Błąd uprawnień podczas budowania:</b> upewnij się, że oba polecenia <code>add-iam-policy-binding</code> się wykonały, i spróbuj ponownie.</li>
 <li><b>Strona działa, ale agent zwraca błąd:</b> w konsoli wejdź w <b>Cloud Run → asystent-sesji → Logs</b> i poszukaj komunikatu o błędzie.</li>
-<li><b>Błąd <code>No module named google.cloud.storage</code> w logach:</b> sprawdź, czy istnieje plik <code>asystent_sesji/requirements.txt</code> z krokiem 5, i wdróż ponownie.</li>
+<li><b>Błąd <code>No module named google.cloud.storage</code> w logach:</b> sprawdź, czy istnieje plik <code>asystent_sesji/requirements.txt</code> z krokiem 6, i wdróż ponownie.</li>
 <li><b>Pusta zmienna <code>PROJECT_ID</code>:</b> wykonaj ponownie <code>export PROJECT_ID=$(gcloud config get-value project)</code>.</li>
 </ul></details>
-</section><section class="step" id="krok-7" data-i="6" hidden><p class="stepno">Krok 7 z 9 · 10 min</p><h2>Bonus: zespół agentów</h2>
+</section><section class="step" id="krok-8" data-i="7" hidden><p class="stepno">Krok 8 z 10 · 10 min</p><h2>Bonus: zespół agentów</h2>
 <p>Jeden agent z czterema narzędziami robi już sporo. Przy większych zadaniach lepiej podzielić pracę: każdy agent ma jedną rolę i tylko te narzędzia, których potrzebuje. Zbudujemy zespół z <b>koordynatorem</b>, który kieruje prośbę do właściwego specjalisty.</p>
 <div class="pipe three" aria-label="Zespół agentów">
   <div><b>asystent_sesji</b><span>koordynator: czyta prośbę i przekazuje ją dalej</span></div>
@@ -506,6 +549,7 @@ from google.cloud import storage
 from google.adk.agents import Agent
 
 load_dotenv()
+os.environ[&quot;GOOGLE_CLOUD_LOCATION&quot;] = &quot;global&quot;  # Gemini wołamy z regionu global, niezależnie od regionu Cloud Run
 MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
 BUCKET = os.getenv(&quot;MATERIALS_BUCKET&quot;, &quot;gdg-asystent-sesji-materialy&quot;)
 storage_client = storage.Client()
@@ -616,11 +660,12 @@ Jeśli nie wiesz, o co chodzi studentowi, dopytaj krótko po polsku.&quot;&quot;
     sub_agents=[planista, korepetytor],
 )
 EOF</code></pre></div>
-<p>Uruchom <code>adk web --port 8080</code> i sprawdź, kto odpowiada:</p>
+<p>Uruchom agenta tak jak w kroku 5 (z folderu <code>~/warsztat-agenci</code>) i sprawdź, kto odpowiada:</p>
+<div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>adk web --port 8080 --allow_origins &quot;regex:https://.*\.cloudshell\.dev&quot;</code></pre></div>
 <div class="prompts"><span>Ułóż mi plan na sesję, mam 4 godziny dziennie.</span><span>Zrób mi test z algorytmów.</span><span>Streść mi notatki z angielskiego.</span></div>
 <p>W panelu zdarzeń zobaczysz <code>transfer_to_agent</code>: koordynator przekazuje rozmowę planiście albo korepetytorowi, a ten wywołuje swoje narzędzia.</p>
-<div class="note tip"><strong>Wskazówka</strong><div>Chcesz mieć tę wersję w chmurze? Uruchom ponownie komendę deploy z kroku 6. Cloud Run podmieni usługę na nową wersję.</div></div>
-</section><section class="step" id="krok-8" data-i="7" hidden><p class="stepno">Krok 8 z 9 · 5 min</p><h2>Challenge</h2>
+<div class="note tip"><strong>Wskazówka</strong><div>Chcesz mieć tę wersję w chmurze? Uruchom ponownie komendę deploy z kroku 7. Cloud Run podmieni usługę na nową wersję.</div></div>
+</section><section class="step" id="krok-9" data-i="8" hidden><p class="stepno">Krok 9 z 10 · 5 min</p><h2>Challenge</h2>
 <p>Wybierz jedno zadanie i rozbuduj swojego agenta. Najciekawsze wyniki pokażemy na koniec.</p>
 <ul class="cards">
 <li><b>Dni wolne.</b> Dodaj narzędzie <code>get_busy_days()</code>, które zwraca dni, w które nie możesz się uczyć, i każ agentowi je uwzględnić.</li>
@@ -631,7 +676,7 @@ EOF</code></pre></div>
 <li><b>Własne notatki.</b> Utwórz własny bucket, wrzuć do niego swoje notatki (<code>gcloud storage cp</code>) i ustaw jego nazwę w <code>MATERIALS_BUCKET</code> w pliku <code>.env</code>.</li>
 </ul>
 <div class="note tip"><strong>Wskazówka</strong><div>Możesz poprosić asystenta AI do kodowania (np. Antigravity albo Gemini w Cloud Shell Editor) o napisanie nowego narzędzia. Sprawdź potem w zakładce Events, czy agent rzeczywiście go używa.</div></div>
-</section><section class="step" id="krok-9" data-i="8" hidden><p class="stepno">Krok 9 z 9 · 5 min</p><h2>Sprzątanie i co dalej</h2>
+</section><section class="step" id="krok-10" data-i="9" hidden><p class="stepno">Krok 10 z 10 · 5 min</p><h2>Sprzątanie i co dalej</h2>
 <h3>Posprzątaj po warsztacie</h3>
 <p>Usuń usługę i repozytorium z obrazem, żeby nikt nie korzystał z Twoich kredytów:</p>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>gcloud run services delete asystent-sesji --region=europe-central2 --quiet
