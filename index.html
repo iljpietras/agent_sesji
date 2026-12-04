@@ -245,8 +245,9 @@ table{font-size:14px}
 <p>Wpisz ID swojego projektu, które zapisałeś przy jego tworzeniu (znajdziesz je też na stronie głównej konsoli, w karcie <i>Project info</i>):</p>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>gcloud config set project TWOJE_PROJECT_ID</code></pre></div>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>export PROJECT_ID=$(gcloud config get-value project)
+echo &quot;export PROJECT_ID=$PROJECT_ID&quot; &gt;&gt; ~/.bashrc
 echo $PROJECT_ID</code></pre></div>
-<p>Drugie polecenie powinno wypisać ID Twojego projektu.</p>
+<p>Ostatnie polecenie powinno wypisać ID Twojego projektu. Druga linia zapisuje je na stałe, więc po restarcie Cloud Shell nie trzeba go ustawiać od nowa. Jeśli zamiast ID widzisz pustą linię albo <code>(unset)</code>, wróć do pierwszego polecenia i sprawdź ID projektu.</p>
 <h3>Włącz potrzebne usługi</h3>
 <p>Vertex AI daje dostęp do Gemini, a trzy pozostałe usługi są potrzebne do deployu. Włączenie trwa około minuty.</p>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>gcloud services enable \
@@ -279,12 +280,13 @@ echo &quot;from . import agent&quot; &gt; asystent_sesji/__init__.py</code></pre
 <p>Plik <code>.env</code> mówi ADK, z jakiego modelu i projektu korzystać:</p>
 <div class="code"><div class="code-h"><span>bash</span><button class="copy" type="button">Kopiuj</button></div><pre><code>cat &gt; asystent_sesji/.env &lt;&lt; EOF
 GOOGLE_GENAI_USE_VERTEXAI=TRUE
-GOOGLE_CLOUD_PROJECT=$PROJECT_ID
+GOOGLE_CLOUD_PROJECT=$(gcloud config get-value project)
 GOOGLE_CLOUD_LOCATION=global
 MODEL=gemini-3.5-flash
 MATERIALS_BUCKET=gdg-asystent-sesji-materialy
 EOF
 cat asystent_sesji/.env</code></pre></div>
+<p>Sprawdź wynik <code>cat</code>: plik musi mieć 5 linii, a w linii <code>GOOGLE_CLOUD_PROJECT</code> musi być ID Twojego projektu, nie pusty tekst.</p>
 <p><code>GOOGLE_GENAI_USE_VERTEXAI=TRUE</code> oznacza, że Gemini działa przez Vertex AI w Twoim projekcie i korzysta z kredytów. Nie potrzebujesz klucza API. Sprawdź, czy w linii <code>GOOGLE_CLOUD_PROJECT</code> jest ID Twojego projektu. <code>MATERIALS_BUCKET</code> to bucket z notatkami do nauki, którego użyjesz w kroku 6.</p>
 <h3>Napisz agenta</h3>
 <p>Wklej całość do terminala. Polecenie utworzy plik <code>agent.py</code>:</p>
@@ -293,7 +295,8 @@ import os
 from dotenv import load_dotenv
 from google.adk.agents import Agent
 
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(__file__), &quot;.env&quot;))
+os.environ.setdefault(&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;, &quot;TRUE&quot;)  # Gemini przez Vertex AI, bez klucza API
 os.environ[&quot;GOOGLE_CLOUD_LOCATION&quot;] = &quot;global&quot;  # Gemini wołamy z regionu global, niezależnie od regionu Cloud Run
 MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
 
@@ -333,6 +336,7 @@ EOF</code></pre></div>
 <li><b>Agenta nie ma na liście:</b> uruchom <code>adk web</code> z folderu <code>~/warsztat-agenci</code>.</li>
 <li><b>Strona się otwiera, ale jest pusta, a w terminalu widać <code>403 Forbidden</code>:</b> uruchom <code>adk web</code> z parametrem <code>--allow_origins</code> dokładnie jak wyżej. Bez niego ADK blokuje zapytania z Web Preview.</li>
 <li><b>Port jest zajęty:</b> zamień w poleceniu <code>8080</code> na <code>8081</code> i otwórz podgląd na porcie 8081.</li>
+<li><b>Błąd „No API key was provided”:</b> agent nie widzi ustawień z <code>.env</code>. Sprawdź <code>cat asystent_sesji/.env</code>, a jeśli plik jest pusty albo go nie ma, utwórz go ponownie poleceniem z tego kroku. Potem zatrzymaj <code>adk web</code> (<kbd>Ctrl</kbd> + <kbd>C</kbd>), uruchom go jeszcze raz i kliknij <b>New session</b>.</li>
 <li><b>Błąd 404 albo „model not found”:</b> sprawdź, czy w <code>.env</code> jest <code>GOOGLE_CLOUD_LOCATION=global</code>.</li>
 <li><b>Błąd uprawnień albo „API not enabled”:</b> wróć do kroku 4 i ponownie włącz usługi.</li>
 <li><b>Podgląd w przeglądarce nie działa:</b> porozmawiaj z agentem w terminalu poleceniem <code>adk run asystent_sesji</code>.</li>
@@ -363,7 +367,8 @@ from dotenv import load_dotenv
 from google.cloud import storage
 from google.adk.agents import Agent
 
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(__file__), &quot;.env&quot;))
+os.environ.setdefault(&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;, &quot;TRUE&quot;)  # Gemini przez Vertex AI, bez klucza API
 os.environ[&quot;GOOGLE_CLOUD_LOCATION&quot;] = &quot;global&quot;  # Gemini wołamy z regionu global, niezależnie od regionu Cloud Run
 MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
 BUCKET = os.getenv(&quot;MATERIALS_BUCKET&quot;, &quot;gdg-asystent-sesji-materialy&quot;)
@@ -548,7 +553,8 @@ from dotenv import load_dotenv
 from google.cloud import storage
 from google.adk.agents import Agent
 
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(__file__), &quot;.env&quot;))
+os.environ.setdefault(&quot;GOOGLE_GENAI_USE_VERTEXAI&quot;, &quot;TRUE&quot;)  # Gemini przez Vertex AI, bez klucza API
 os.environ[&quot;GOOGLE_CLOUD_LOCATION&quot;] = &quot;global&quot;  # Gemini wołamy z regionu global, niezależnie od regionu Cloud Run
 MODEL = os.getenv(&quot;MODEL&quot;, &quot;gemini-3.5-flash&quot;)
 BUCKET = os.getenv(&quot;MATERIALS_BUCKET&quot;, &quot;gdg-asystent-sesji-materialy&quot;)
